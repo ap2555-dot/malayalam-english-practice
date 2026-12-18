@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ഇംഗ്ലീഷ് പഠിക്കാം 🎓</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --or:#E67E22; --orl:#F39C12; --pu:#8E44AD;
+      --gr:#27AE60; --re:#C0392B;
+      --bg:#FEF9F4; --white:#fff;
+      --tx:#2C3E50; --txl:#7F8C8D;
+      --sh:0 4px 24px rgba(0,0,0,.10); --r:22px;
+    }
+    body { font-family:-apple-system,'Noto Sans Malayalam','Malayalam MN',BlinkMacSystemFont,sans-serif;
+           background:var(--bg);color:var(--tx);min-height:100vh;max-width:500px;margin:0 auto; }
+    .screen { display:none;min-height:100vh;padding:20px; }
+    .screen.active { display:block; }
+
+    /* ── SHARED ── */
+    .top-bar { display:flex;align-items:center;gap:13px;margin-bottom:20px; }
+    .bk { width:46px;height:46px;border-radius:50%;border:none;background:var(--white);
+          font-size:22px;cursor:pointer;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+    .sec-lbl { font-size:19px;font-weight:800;margin-bottom:13px; }
+    .nav-row { display:flex;gap:11px; }
+    .nav-row button { flex:1;padding:14px;border:2.5px solid #EAECEE;border-radius:15px;
+                      background:#fff;font-size:16px;font-weight:700;cursor:pointer;
+                      font-family:inherit;transition:all .2s;color:var(--tx); }
+    .nav-row button:hover:not(:disabled) { border-color:var(--or);color:var(--or); }
+    .nav-row button:disabled { opacity:.35;cursor:not-allowed; }
+
+    /* ── HOME ── */
+    .h-hero { background:linear-gradient(135deg,var(--or),var(--orl));color:#fff;
+              padding:44px 22px 26px;margin:-20px -20px 22px;border-radius:0 0 32px 32px;text-align:center; }
+    .h-hero h1 { font-size:29px;font-weight:900; }
+    .h-hero p  { font-size:16px;opacity:.9;margin-top:7px; }
+    .h-hero .tip { background:rgba(255,255,255,.18);border-radius:13px;
+                   padding:10px 14px;margin-top:15px;font-size:14px;text-align:left;line-height:1.55; }
+    .cat-grid { display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:16px; }
+    .cat-btn { background:var(--white);border-radius:var(--r);padding:20px 14px;
+               text-align:center;box-shadow:var(--sh);cursor:pointer;transition:transform .17s;border:none;font-family:inherit; }
+    .cat-btn:active { transform:scale(.93); }
+    .cat-em  { font-size:42px;display:block;margin-bottom:8px; }
+    .cat-nm  { font-size:15px;font-weight:800;color:var(--tx);display:block; }
+    .cat-ct  { font-size:12px;color:var(--txl);margin-top:3px; }
+    .cat-bar { height:5px;background:#EAECEE;border-radius:3px;margin-top:9px;overflow:hidden; }
+    .cat-bar div { height:100%;background:linear-gradient(90deg,var(--or),var(--orl));border-radius:3px;transition:width .5s; }
+    .banner { border-radius:var(--r);padding:22px;cursor:pointer;margin-bottom:14px;
+              box-shadow:var(--sh);border:none;font-family:inherit;width:100%;
+              text-align:left;display:flex;align-items:center;gap:15px; }
+    .banner:active { transform:scale(.97); }
+    .banner .bem { font-size:50px;flex-shrink:0; }
+    .banner h3 { font-size:19px;font-weight:900; }
+    .banner p  { font-size:14px;opacity:.88;margin-top:4px;line-height:1.45; }
+    .banner-ai   { background:linear-gradient(135deg,var(--pu),#A569BD);color:#fff; }
+    .banner-conv { background:linear-gradient(135deg,#1ABC9C,#16A085);color:#fff; }
+
+    /* ── LESSON ── */
+    .pg-bar { background:#EAECEE;height:7px;border-radius:4px;margin-bottom:8px;overflow:hidden; }
+    .pg-fill { height:100%;background:linear-gradient(90deg,var(--or),var(--orl));border-radius:4px;transition:width .4s; }
+    .pg-lbl  { text-align:center;font-size:14px;color:var(--txl);margin-bottom:16px; }
+    .l-card  { background:var(--white);border-radius:var(--r);padding:28px 22px;box-shadow:var(--sh);margin-bottom:16px; }
+    .lc-phrase  { font-size:26px;font-weight:900;color:var(--or);line-height:1.25;margin-bottom:6px; }
+    .lc-meaning { font-size:20px;color:var(--tx);font-weight:600;margin-bottom:12px; }
+    .lc-when { background:#EBF5FB;border-left:4px solid #5DADE2;border-radius:11px;
+               padding:9px 13px;font-size:14px;color:#1A5276;margin-bottom:13px;line-height:1.55; }
+    .lc-when b { font-size:11px;text-transform:uppercase;letter-spacing:.7px;display:block;margin-bottom:3px; }
+    .lc-dial { background:#F9F9F9;border-radius:13px;padding:13px; }
+    .lc-dial-lbl { font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--txl);margin-bottom:8px; }
+    .d-line { display:flex;gap:8px;margin-bottom:6px;font-size:14px;line-height:1.5; }
+    .d-who  { font-weight:800;flex-shrink:0;color:var(--pu); }
+    .d-txt  { color:var(--tx); }
+    .d-line.you .d-who { color:var(--or); }
+    .act-row { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px; }
+    .act-btn { padding:16px 10px;border:none;border-radius:17px;font-size:14px;font-weight:800;
+               cursor:pointer;font-family:inherit;transition:transform .12s;display:flex;
+               flex-direction:column;align-items:center;gap:5px; }
+    .act-btn .ic { font-size:30px; }
+    .act-btn:active { transform:scale(.93); }
+    .lis-btn { background:#D6EAF8;color:#1A5276; }
+    .try-btn { background:#FDEDEC;color:#922B21; }
+    .try-btn.rec { animation:blink .9s infinite; }
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
+    .ai-fb { background:var(--white);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:14px;display:none; }
+    .ai-fb.show { display:block; }
+    .ai-fb .ai-fb-head { font-size:13px;font-weight:800;color:var(--pu);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px; }
+    .ai-fb .ai-fb-body { font-size:15px;line-height:1.7;color:var(--tx);white-space:pre-line; }
+    .ai-fb .heard-lbl  { font-size:12px;color:var(--txl);margin-top:10px; }
+    .ai-fb .heard-txt  { font-size:15px;font-style:italic;color:#636E72; }
+    .ai-fb .sp-again { background:none;border:2px solid var(--pu);color:var(--pu);
+                       border-radius:20px;padding:7px 16px;font-size:13px;font-weight:700;
+                       cursor:pointer;margin-top:10px;font-family:inherit; }
+    .ld { display:flex;gap:5px;justify-content:center;padding:10px 0; }
+    .ld span { width:9px;height:9px;background:var(--pu);border-radius:50%;animation:bop 1s infinite; }
+    .ld span:nth-child(2){animation-delay:.18s} .ld span:nth-child(3){animation-delay:.36s}
+    @keyframes bop{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-7px);opacity:1}}
+
+    /* ── CONV SELECT ── */
+    .conv-sel-intro { background:var(--white);border-radius:var(--r);padding:16px 18px;
+                      box-shadow:var(--sh);margin-bottom:18px;font-size:15px;line-height:1.7;color:var(--txl); }
+    .conv-sel-intro b { color:var(--tx); }
+    .conv-scen-card { background:var(--white);border-radius:var(--r);padding:18px 18px;
+                      box-shadow:var(--sh);margin-bottom:13px;cursor:pointer;border:none;
+                      font-family:inherit;width:100%;text-align:left;display:flex;
+                      align-items:center;gap:14px;transition:transform .15s; }
+    .conv-scen-card:active { transform:scale(.97); }
+    .scen-em  { font-size:40px;flex-shrink:0; }
+    .scen-nm  { font-size:17px;font-weight:800;color:var(--tx);display:block; }
+    .scen-sub { font-size:13px;color:var(--txl);margin-top:3px;display:block; }
+    .scen-turns { font-size:12px;font-weight:700;color:#1ABC9C;margin-top:5px;display:block; }
+
+    /* ── CONV SCREEN ── */
+    .conv-header { background:linear-gradient(135deg,#1ABC9C,#16A085);color:#fff;
+                   padding:44px 20px 18px;margin:-20px -20px 0;display:flex;align-items:center;gap:13px; }
+    .conv-header .bk { background:rgba(255,255,255,.2);color:#fff; }
+    .conv-header-tx h2 { font-size:18px;font-weight:900; }
+    .conv-header-tx p  { font-size:12px;opacity:.85;margin-top:2px; }
+    .conv-turn-badge { margin-left:auto;background:rgba(255,255,255,.25);
+                       border-radius:20px;padding:5px 12px;font-size:13px;font-weight:800; }
+
+    .they-card { background:var(--white);border-radius:var(--r);padding:22px 20px;
+                 box-shadow:var(--sh);margin:16px 0; }
+    .they-role { font-size:12px;font-weight:800;color:#1ABC9C;text-transform:uppercase;
+                 letter-spacing:.8px;margin-bottom:6px; }
+    .they-says { font-size:22px;font-weight:700;color:var(--tx);line-height:1.4;margin-bottom:10px; }
+    .they-ml   { font-size:16px;color:var(--txl);border-top:1px solid #F0F0F0;
+                 padding-top:10px;line-height:1.55; }
+    .hear-btn  { background:none;border:2px solid #1ABC9C;color:#1ABC9C;border-radius:20px;
+                 padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;
+                 margin-top:12px;font-family:inherit; }
+
+    .conv-hint { background:#FFF8E1;border-left:4px solid #F39C12;border-radius:11px;
+                 padding:11px 14px;margin-bottom:16px;font-size:14px;color:#7B5800;line-height:1.55; }
+    .conv-hint b { font-size:11px;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:4px;color:var(--or); }
+
+    /* BIG MIC */
+    .conv-mic-wrap { text-align:center;margin:20px 0 16px; }
+    .conv-mic-btn { width:90px;height:90px;border-radius:50%;border:none;
+                    background:linear-gradient(135deg,var(--or),var(--orl));color:#fff;
+                    font-size:38px;cursor:pointer;box-shadow:0 8px 28px rgba(230,126,34,.4);
+                    transition:transform .12s;display:inline-flex;align-items:center;justify-content:center; }
+    .conv-mic-btn:active { transform:scale(.92); }
+    .conv-mic-btn.rec { background:linear-gradient(135deg,var(--re),#E74C3C);
+                        box-shadow:0 8px 28px rgba(192,57,43,.5);animation:pulse2 .9s infinite; }
+    @keyframes pulse2{0%,100%{box-shadow:0 8px 28px rgba(192,57,43,.4)}50%{box-shadow:0 8px 36px rgba(192,57,43,.7)}}
+    .conv-mic-label { font-size:14px;color:var(--txl);margin-top:10px;font-weight:600; }
+
+    /* said box */
+    .conv-said { background:#F8F9FA;border-radius:14px;padding:13px 16px;margin-bottom:14px;display:none; }
+    .conv-said.show { display:block; }
+    .conv-said-lbl  { font-size:12px;font-weight:800;color:var(--txl);margin-bottom:5px; }
+    .conv-said-text { font-size:17px;font-style:italic;color:var(--tx); }
+
+    /* feedback card */
+    .conv-fb { border-radius:var(--r);overflow:hidden;margin-bottom:16px;box-shadow:var(--sh);display:none; }
+    .conv-fb.show { display:block; }
+    .conv-score-bar { padding:14px 18px;display:flex;align-items:center;gap:12px; }
+    .conv-score-bar.s1,.conv-score-bar.s2 { background:#FDEDEC; }
+    .conv-score-bar.s3 { background:#FFF8E1; }
+    .conv-score-bar.s4,.conv-score-bar.s5 { background:#EAFAF1; }
+    .conv-stars { font-size:22px; }
+    .conv-score-label { font-size:15px;font-weight:800; }
+    .conv-score-bar.s1 .conv-score-label,
+    .conv-score-bar.s2 .conv-score-label { color:#922B21; }
+    .conv-score-bar.s3 .conv-score-label { color:#7B5800; }
+    .conv-score-bar.s4 .conv-score-label,
+    .conv-score-bar.s5 .conv-score-label { color:#1D8348; }
+
+    .conv-fb-sections { background:var(--white);padding:16px 18px;display:flex;flex-direction:column;gap:13px; }
+    .fbs { border-radius:12px;padding:11px 14px; }
+    .fbs-label { font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px; }
+    .fbs-text  { font-size:15px;line-height:1.65;white-space:pre-line; }
+    .fbs-correct { background:#EAFAF1; }
+    .fbs-correct .fbs-label { color:#1D8348; }
+    .fbs-errors  { background:#FDEDEC; }
+    .fbs-errors  .fbs-label { color:#922B21; }
+    .fbs-better  { background:#EBF5FB; }
+    .fbs-better  .fbs-label { color:#1A5276; }
+    .fbs-tip     { background:#F4ECF7; }
+    .fbs-tip     .fbs-label { color:var(--pu); }
+
+    .conv-actions { display:flex;gap:10px;margin-bottom:20px; }
+    .conv-retry { flex:1;padding:14px;border:2.5px solid #EAECEE;border-radius:15px;
+                  background:#fff;font-size:15px;font-weight:700;cursor:pointer;
+                  font-family:inherit;color:var(--tx); }
+    .conv-next  { flex:2;padding:14px;border:none;border-radius:15px;
+                  background:linear-gradient(135deg,#1ABC9C,#16A085);color:#fff;
+                  font-size:16px;font-weight:800;cursor:pointer;font-family:inherit; }
+    .conv-next:active,.conv-retry:active { transform:scale(.96); }
+
+    /* CONV COMPLETE */
+    .conv-complete { text-align:center;padding:30px 10px; }
+    .conv-complete .big-em { font-size:80px;display:block;margin-bottom:16px; }
+    .conv-complete h2 { font-size:26px;font-weight:900;margin-bottom:8px; }
+    .conv-complete p  { font-size:17px;color:var(--txl);line-height:1.6;margin-bottom:24px; }
+    .conv-avg-score   { font-size:36px;font-weight:900;margin-bottom:4px; }
+    .conv-avg-label   { font-size:14px;color:var(--txl);margin-bottom:24px; }
+
+    /* ── CHAT ── */
+    .ch-top { background:linear-gradient(135deg,var(--pu),#A569BD);color:#fff;
+              padding:46px 20px 18px;margin:-20px -20px 0;display:flex;align-items:center;gap:13px; }
+    .ch-top .bk { background:rgba(255,255,255,.18);color:#fff; }
+    .ch-top-tx h2 { font-size:20px;font-weight:900; }
+    .ch-top-tx p  { font-size:13px;opacity:.85;margin-top:3px; }
+    .ch-top-r { margin-left:auto; }
+    .new-btn { background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:20px;
+               padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:700; }
+    .qp-wrap { display:flex;gap:8px;overflow-x:auto;padding:11px 20px;
+               background:#fff;border-bottom:1px solid #F0F0F0;scrollbar-width:none; }
+    .qp-wrap::-webkit-scrollbar{display:none;}
+    .qp { white-space:nowrap;background:#F4ECF7;color:var(--pu);border:2px solid #D2B4DE;
+          border-radius:20px;padding:8px 14px;font-size:13px;font-weight:700;
+          cursor:pointer;font-family:inherit;flex-shrink:0; }
+    .qp:active{background:#D2B4DE;}
+    .ch-msgs { padding:15px 20px 200px;display:flex;flex-direction:column;gap:13px; }
+    .msg { max-width:88%;animation:pop .25s ease; }
+    @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .msg.bot{align-self:flex-start;} .msg.usr{align-self:flex-end;}
+    .msg-nm { font-size:11px;font-weight:800;color:var(--txl);margin-bottom:5px; }
+    .bub { padding:14px 17px;border-radius:22px;font-size:15px;line-height:1.65; }
+    .msg.bot .bub { background:#fff;box-shadow:var(--sh);border-radius:6px 22px 22px 22px; }
+    .msg.usr .bub { background:linear-gradient(135deg,var(--or),var(--orl));color:#fff;border-radius:22px 22px 6px 22px; }
+    .sp-btn { font-size:12px;color:var(--pu);background:none;border:none;cursor:pointer;margin-top:5px;font-family:inherit;font-weight:700; }
+    .typing { display:flex;gap:5px;padding:14px 17px;background:#fff;box-shadow:var(--sh);border-radius:6px 22px 22px 22px;width:fit-content; }
+    .dot { width:9px;height:9px;background:#BDC3C7;border-radius:50%;animation:bop 1.1s infinite; }
+    .dot:nth-child(2){animation-delay:.18s}.dot:nth-child(3){animation-delay:.36s}
+    .ch-bar { position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+              width:100%;max-width:500px;background:#fff;
+              padding:11px 16px 24px;box-shadow:0 -4px 24px rgba(0,0,0,.08);z-index:100; }
+    .lang-row { display:flex;gap:8px;margin-bottom:9px; }
+    .lp { flex:1;padding:9px;border:2px solid #EAECEE;border-radius:22px;background:#fff;
+          font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;text-align:center; }
+    .lp.on { border-color:var(--pu);background:var(--pu);color:#fff; }
+    .inp-row { display:flex;gap:9px;align-items:flex-end; }
+    .ch-ta { flex:1;padding:13px 15px;border:2.5px solid #EAECEE;border-radius:25px;
+             font-size:16px;outline:none;font-family:inherit;resize:none;max-height:90px;line-height:1.4; }
+    .ch-ta:focus{border-color:var(--pu);}
+    .rb { width:52px;height:52px;border-radius:50%;border:none;font-size:22px;cursor:pointer;
+          flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform .12s; }
+    .rb:active{transform:scale(.92);}
+    .mic-rb { background:linear-gradient(135deg,var(--or),var(--orl));color:#fff; }
+    .mic-rb.on { background:linear-gradient(135deg,var(--re),#E74C3C);animation:pulse .9s infinite; }
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.4)}50%{box-shadow:0 0 0 10px rgba(192,57,43,0)}}
+    .snd-rb { background:linear-gradient(135deg,var(--pu),#A569BD);color:#fff; }
+
+    /* ── STORIES ── */
+    .banner-story { background:linear-gradient(135deg,#E91E8C,#C2185B);color:#fff; }
+    .story-sel-intro { background:var(--white);border-radius:var(--r);padding:14px 18px;
+                       box-shadow:var(--sh);margin-bottom:16px;font-size:15px;line-height:1.7;color:var(--txl); }
+    .story-sel-intro b { color:var(--tx); }
+    .story-grid { display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:20px; }
+    .story-card { border-radius:var(--r);padding:0;cursor:pointer;border:none;font-family:inherit;
+                  text-align:left;overflow:hidden;box-shadow:var(--sh);transition:transform .15s; }
+    .story-card:active { transform:scale(.95); }
+    .story-card-img { height:100px;display:flex;align-items:center;justify-content:center;
+                      font-size:52px;letter-spacing:4px; }
+    .story-card-body { padding:12px 14px;background:#fff; }
+    .story-card-title { font-size:14px;font-weight:800;color:var(--tx);line-height:1.3; }
+    .story-card-ml    { font-size:12px;color:var(--txl);margin-top:3px; }
+    .story-card-cnt   { font-size:11px;font-weight:700;margin-top:5px; }
+
+    .story-header { color:#fff;padding:44px 20px 20px;margin:-20px -20px 0;
+                    display:flex;align-items:center;gap:13px; }
+    .story-header .bk { background:rgba(255,255,255,.22);color:#fff; }
+    .story-header-tx h2 { font-size:18px;font-weight:900;line-height:1.3; }
+    .story-header-tx p  { font-size:12px;opacity:.85;margin-top:3px; }
+
+    .story-scene { text-align:center;font-size:52px;letter-spacing:6px;
+                   padding:22px 0 10px;margin-bottom:4px; }
+
+    .story-read-all { display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.18);
+                      border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:22px;
+                      padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer;
+                      font-family:inherit;margin:0 20px 16px; }
+
+    .story-sentences { padding:16px 20px 40px;display:flex;flex-direction:column;gap:12px; }
+    .story-sent { background:#fff;border-radius:18px;padding:18px 18px;box-shadow:var(--sh);
+                  display:flex;flex-direction:column;gap:0; }
+    .story-sent-num { font-size:11px;font-weight:800;color:var(--txl);margin-bottom:6px;text-transform:uppercase;letter-spacing:.7px; }
+    .story-sent-en  { font-size:19px;font-weight:700;color:var(--tx);line-height:1.4;margin-bottom:8px; }
+    .story-sent-ml  { font-size:15px;color:#7F8C8D;line-height:1.55;border-top:1px solid #F0F3F4;padding-top:9px; }
+    .story-sent-sp  { align-self:flex-start;background:none;border:1.5px solid #D5D8DC;
+                      color:var(--txl);border-radius:15px;padding:5px 12px;
+                      font-size:12px;font-weight:700;cursor:pointer;margin-top:9px;font-family:inherit; }
+    .story-sent-sp:active { background:#F0F3F4; }
+
+    /* TOAST */
+    .toast { position:fixed;top:18px;left:50%;transform:translateX(-50%);
+             background:#2C3E50;color:#fff;padding:12px 22px;border-radius:24px;
+             font-size:14px;z-index:999;animation:tpop .3s ease;max-width:90vw;text-align:center; }
+    @keyframes tpop{from{opacity:0;top:-10px}to{opacity:1;top:18px}}
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="screen active" id="homeScreen">
+  <div class="h-hero">
+    <h1>🎓 ഇംഗ്ലീഷ് പഠിക്കാം</h1>
+    <p>ഇന്ന് എന്ത് പഠിക്കണം?</p>
+    <div class="tip">💡 🔊 → കേൾക്കൂ &nbsp;|&nbsp; 🎤 → ശ്രമിക്കൂ &nbsp;|&nbsp; AI honest feedback തരും!</div>
+  </div>
+
+  <p class="sec-lbl">📚 Phrase Lessons</p>
+  <div class="cat-grid" id="catGrid"></div>
+
+  <button class="banner banner-conv" onclick="go('convSelectScreen')">
+    <span class="bem">💬</span>
+    <div>
+      <h3>Conversation Practice</h3>
+      <p>Real situations — Doctor, Market, Phone...<br>AI checks if your English is actually correct!</p>
+    </div>
+  </button>
+
+  <button class="banner banner-story" onclick="go('storySelectScreen')">
+    <span class="bem">📖</span>
+    <div>
+      <h3>Short Stories</h3>
+      <p>English stories with Malayalam meaning — learn naturally through reading!</p>
+    </div>
+  </button>
+
+  <button class="banner banner-ai" onclick="openChat()">
+    <span class="bem">🤖</span>
+    <div>
+      <h3>AI ടീച്ചറുമായി സംസാരിക്കൂ</h3>
+      <p>മലയാളത്തിൽ ചോദിക്കൂ — ഇംഗ്ലീഷ് പഠിക്കൂ!</p>
+    </div>
+  </button>
+</div>
+
+<!-- ══════════ LESSON ══════════ -->
+<div class="screen" id="lessonScreen">
+  <div class="top-bar">
+    <button class="bk" onclick="go('homeScreen')">←</button>
+    <span style="font-size:20px;font-weight:900" id="lesTitle"></span>
+  </div>
+  <div class="pg-bar"><div class="pg-fill" id="pgFill"></div></div>
+  <p class="pg-lbl" id="pgLbl"></p>
+  <div class="l-card">
+    <div class="lc-phrase"  id="lcPhrase"></div>
+    <div class="lc-meaning" id="lcMeaning"></div>
+    <div class="lc-when"><b>📌 ഇങ്ങനെ ഉപയോഗിക്കൂ:</b><span id="lcWhen"></span></div>
+    <div class="lc-dial"><div class="lc-dial-lbl">💬 Example Conversation</div><div id="lcDial"></div></div>
+  </div>
+  <div class="act-row">
+    <button class="act-btn lis-btn" id="lisBtn" onclick="doListen()">
+      <span class="ic">🔊</span><span>കേൾക്കൂ</span><small>Listen</small>
+    </button>
+    <button class="act-btn try-btn" id="tryBtn" onclick="doTry()">
+      <span class="ic" id="tryIc">🎤</span><span id="tryTx">ശ്രമിക്കൂ!</span><small>Tap &amp; Speak</small>
+    </button>
+  </div>
+  <div class="ai-fb" id="aiFb">
+    <div class="ai-fb-head">🤖 AI ടീച്ചർ:</div>
+    <div class="ai-fb-body" id="aiFbBody"></div>
+    <div class="heard-lbl" id="heardLbl"></div>
+    <div class="heard-txt" id="heardTxt"></div>
+    <button class="sp-again" onclick="doListen()">🔊 ഒന്നുകൂടി കേൾക്കൂ</button>
+  </div>
+  <div class="nav-row">
+    <button id="prevBtn" onclick="prevCard()">← മുൻ</button>
+    <button id="nextBtn" onclick="nextCard()">അടുത്തത് →</button>
+  </div>
+</div>
+
+<!-- ══════════ CONV SELECT ══════════ -->
+<div class="screen" id="convSelectScreen">
+  <div class="top-bar">
+    <button class="bk" onclick="go('homeScreen')">←</button>
+    <span style="font-size:20px;font-weight:900">💬 Conversation Practice</span>
+  </div>
+  <div class="conv-sel-intro">
+    <b>ഇത് ഒരു real conversation practice ആണ്.</b><br>
+    AI നിങ്ങളോട് ഇംഗ്ലീഷിൽ സംസാരിക്കും. നിങ്ങൾ reply ചെയ്യൂ.<br>
+    AI <b>honest score</b> (1–5) തരും — mistakes clearly പറയും, ഉത്തരം ശരിയല്ലെങ്കിൽ "good" പറില്ല.
+  </div>
+  <div id="scenGrid"></div>
+</div>
+
+<!-- ══════════ CONV PRACTICE ══════════ -->
+<div class="screen" id="convScreen">
+  <div class="conv-header">
+    <button class="bk" onclick="go('convSelectScreen')">←</button>
+    <div class="conv-header-tx">
+      <h2 id="convTitle">Market ൽ</h2>
+      <p id="convSetting"></p>
+    </div>
+    <div class="conv-turn-badge" id="convBadge">1/4</div>
+  </div>
+
+  <!-- They say -->
+  <div class="they-card">
+    <div class="they-role" id="convRole"></div>
+    <div class="they-says" id="convSays"></div>
+    <div class="they-ml"   id="convMl"></div>
+    <button class="hear-btn" onclick="convHear()">🔊 ഒന്നുകൂടി കേൾക്കൂ</button>
+  </div>
+
+  <!-- Hint -->
+  <div class="conv-hint" id="convHint">
+    <b>💡 ഹിന്റ്:</b>
+    <span id="convHintText"></span>
+  </div>
+
+  <!-- Mic -->
+  <div class="conv-mic-wrap">
+    <button class="conv-mic-btn" id="convMicBtn" onclick="doConvSpeak()">
+      <span id="convMicIc">🎤</span>
+    </button>
+    <p class="conv-mic-label" id="convMicLbl">ടാപ്പ് ചെയ്ത് ഇംഗ്ലീഷിൽ reply ചെയ്യൂ</p>
+  </div>
+
+  <!-- What she said -->
+  <div class="conv-said" id="convSaid">
+    <div class="conv-said-lbl">🎤 നിങ്ങൾ പറഞ്ഞത്:</div>
+    <div class="conv-said-text" id="convSaidText"></div>
+  </div>
+
+  <!-- AI Feedback -->
+  <div class="conv-fb" id="convFb">
+    <div class="conv-score-bar" id="convScoreBar">
+      <div class="conv-stars"   id="convStars"></div>
+      <div class="conv-score-label" id="convScoreLbl"></div>
+    </div>
+    <div class="conv-fb-sections" id="convFbSections"></div>
+  </div>
+
+  <!-- Actions -->
+  <div class="conv-actions" id="convActions" style="display:none">
+    <button class="conv-retry" onclick="retryConvTurn()">↩ Try Again</button>
+    <button class="conv-next"  id="convNextBtn" onclick="nextConvTurn()">അടുത്തത് →</button>
+  </div>
+</div>
+
+<!-- ══════════ STORY SELECT ══════════ -->
+<div class="screen" id="storySelectScreen">
+  <div class="top-bar">
+    <button class="bk" onclick="go('homeScreen')">←</button>
+    <span style="font-size:20px;font-weight:900">📖 Short Stories</span>
+  </div>
+  <div class="story-sel-intro">
+    <b>Stories ഉപയോഗിച്ച് English പഠിക്കൂ!</b><br>
+    ഓരോ വാക്യവും English ൽ വായിക്കൂ — Malayalam അർഥം താഴെ ഉണ്ട്.<br>
+    🔊 ടാപ്പ് ചെയ്താൽ ആ sentence കേൾക്കാം.
+  </div>
+  <div class="story-grid" id="storyGrid"></div>
+</div>
+
+<!-- ══════════ STORY READER ══════════ -->
+<div class="screen" id="storyScreen">
+  <div class="story-header" id="storyHeader">
+    <button class="bk" onclick="go('storySelectScreen')">←</button>
+    <div class="story-header-tx">
+      <h2 id="storyTitle"></h2>
+      <p  id="storyTitleMl"></p>
+    </div>
+  </div>
+  <div class="story-scene" id="storyScene"></div>
+  <button class="story-read-all" id="storyReadAllBtn" onclick="readStoryAloud()">
+    🔊 ഒന്നൊന്നായി കേൾക്കൂ (Read Aloud)
+  </button>
+  <div class="story-sentences" id="storySentences"></div>
+</div>
+
+<!-- ══════════ CHAT ══════════ -->
+<div class="screen" id="chatScreen">
+  <div class="ch-top">
+    <button class="bk" onclick="go('homeScreen')">←</button>
+    <div class="ch-top-tx"><h2>🤖 AI ടീച്ചർ</h2><p>ഇംഗ്ലീഷ് സ്വതന്ത്രമായി പ്രാക്ടീസ് ചെയ്യൂ</p></div>
+    <div class="ch-top-r"><button class="new-btn" onclick="clearChat()">🔄 പുതിയത്</button></div>
+  </div>
+  <div class="qp-wrap" id="qpWrap"></div>
+  <div class="ch-msgs" id="chMsgs"></div>
+  <div class="ch-bar">
+    <div class="lang-row">
+      <button class="lp on" id="mlPill" onclick="setLang('ml-IN')">🇮🇳 മലയാളം</button>
+      <button class="lp"    id="enPill" onclick="setLang('en-US')">🇬🇧 English</button>
+    </div>
+    <div class="inp-row">
+      <textarea class="ch-ta" id="chTa" rows="1" placeholder="ഇവിടെ ടൈപ്പ് ചെയ്യൂ..." onkeydown="taEnter(event)"></textarea>
+      <button class="rb mic-rb" id="micBtn" onclick="toggleMic()">🎤</button>
+      <button class="rb snd-rb" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════
+//  LESSON DATA
+// ════════════════════════════════════════
+const LESSONS = {
+  intro:{ title:'👋 ആദ്യ പരിചയം', items:[
+    {phrase:'Hello! My name is ___.',meaning:'ഹലോ! എന്റെ പേര്___ ആണ്.',when:'ആദ്യമായി ആരെങ്കിലുമായി കണ്ടുമുട്ടുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Hello! My name is Meena.'},{you:false,who:'അവർ',txt:'Hello Meena! Nice to meet you!'},{you:true,who:'നിങ്ങൾ',txt:'Nice to meet you too!'}]},
+    {phrase:'Where are you from?',meaning:'നിങ്ങൾ എവിടെ നിന്നാണ്?',when:'ആരുടെ നാട് ഏതെന്ന് ചോദിക്കുമ്പോൾ',dial:[{you:false,who:'അവർ',txt:'Where are you from?'},{you:true,who:'നിങ്ങൾ',txt:'I am from Kerala. And you?'},{you:false,who:'അവർ',txt:'I am from Tamil Nadu.'}]},
+    {phrase:'I am fine, thank you!',meaning:'ഞാൻ സുഖമാണ്, നന്ദി!',when:'"How are you?" ചോദിക്കുമ്പോൾ',dial:[{you:false,who:'അവർ',txt:'How are you today?'},{you:true,who:'നിങ്ങൾ',txt:'I am fine, thank you!'},{you:false,who:'അവർ',txt:'Great! Have a nice day!'}]},
+    {phrase:'Nice to meet you!',meaning:'നിങ്ങളെ കണ്ടതിൽ സന്തോഷം!',when:'ആദ്യ പരിചയത്തിൽ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Hi! I am Meena.'},{you:false,who:'അവർ',txt:'Hi Meena! I am Priya.'},{you:true,who:'നിങ്ങൾ',txt:'Nice to meet you, Priya!'}]},
+    {phrase:'See you tomorrow!',meaning:'നാളെ കാണാം!',when:'വിടവാങ്ങുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'I have to go now. Goodbye!'},{you:false,who:'അവർ',txt:'See you tomorrow!'},{you:true,who:'നിങ്ങൾ',txt:'Yes! Take care!'}]},
+    {phrase:'My name is ___. What is your name?',meaning:'എന്റെ പേര് ___. നിങ്ങളുടെ പേര് എന്ത്?',when:'Introduce ചെയ്ത് name ചോദിക്കുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Hello! My name is Meena. What is your name?'},{you:false,who:'അവർ',txt:'My name is Anitha. Nice to meet you!'},{you:true,who:'നിങ്ങൾ',txt:'Nice to meet you, Anitha!'}]},
+  ]},
+  doctor:{ title:'🏥 ഡോക്ടറോടൊപ്പം', items:[
+    {phrase:'I am not feeling well.',meaning:'എനിക്ക് സുഖമില്ല.',when:'ഡോക്ടർ / നഴ്‌സ് ചോദിക്കുമ്പോൾ',dial:[{you:false,who:'ഡോക്ടർ',txt:'How can I help you?'},{you:true,who:'നിങ്ങൾ',txt:'I am not feeling well, doctor.'},{you:false,who:'ഡോക്ടർ',txt:'What is the problem?'}]},
+    {phrase:'I have a headache.',meaning:'എനിക്ക് തലവേദന ഉണ്ട്.',when:'ഡോക്ടറോട് തലവേദന പറയുമ്പോൾ',dial:[{you:false,who:'ഡോക്ടർ',txt:'Where does it hurt?'},{you:true,who:'നിങ്ങൾ',txt:'I have a headache. It is very bad.'},{you:false,who:'ഡോക്ടർ',txt:'Since how long?'}]},
+    {phrase:'I have a fever.',meaning:'എനിക്ക് പനി ഉണ്ട്.',when:'പനിയുള്ളപ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Doctor, I have a fever since yesterday.'},{you:false,who:'ഡോക്ടർ',txt:'Let me check your temperature.'},{you:true,who:'നിങ്ങൾ',txt:'Okay, thank you.'}]},
+    {phrase:'Please write the medicine name.',meaning:'ദയവായി മരുന്നിന്റെ പേര് എഴുതിത്തരൂ.',when:'Prescription മനസ്സിലാകാത്തപ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Please write the medicine name. I cannot read it.'},{you:false,who:'ഡോക്ടർ',txt:'Of course! Take this twice a day.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you, doctor.'}]},
+    {phrase:'My stomach is paining.',meaning:'എനിക്ക് വയറ്റിൽ വേദന ഉണ്ട്.',when:'വയർ വേദന ഡോക്ടറോട് പറയുമ്പോൾ',dial:[{you:false,who:'ഡോക്ടർ',txt:'What is the problem today?'},{you:true,who:'നിങ്ങൾ',txt:'My stomach is paining since this morning.'},{you:false,who:'ഡോക്ടർ',txt:'Did you eat anything unusual?'}]},
+  ]},
+  shopping:{ title:'🛒 Shopping', items:[
+    {phrase:'How much does this cost?',meaning:'ഇത് എത്ര ആകും?',when:'വില ചോദിക്കുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'How much does this cost?'},{you:false,who:'കടക്കാരൻ',txt:'Two hundred rupees, madam.'},{you:true,who:'നിങ്ങൾ',txt:'Can you give a discount?'}]},
+    {phrase:'Do you have a smaller size?',meaning:'ഇതിന് ചെറിയ size ഉണ്ടോ?',when:'Size ചോദിക്കുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'I like this. Do you have a smaller size?'},{you:false,who:'കടക്കാരൻ',txt:'Yes madam! One moment.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you!'}]},
+    {phrase:'I will take this one.',meaning:'ഞാൻ ഇത് എടുക്കാം.',when:'ഒരു സാധനം വാങ്ങുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'This is nice. I will take this one.'},{you:false,who:'കടക്കാരൻ',txt:'Cash or card?'},{you:true,who:'നിങ്ങൾ',txt:'Cash, please.'}]},
+    {phrase:'I am just looking, thank you.',meaning:'ഞാൻ ഒന്ന് നോക്കുക മാത്രമാണ്.',when:'Pressure ഒഴിവാക്കുമ്പോൾ',dial:[{you:false,who:'കടക്കാരൻ',txt:'Can I help you, madam?'},{you:true,who:'നിങ്ങൾ',txt:'I am just looking, thank you.'},{you:false,who:'കടക്കാരൻ',txt:'Take your time!'}]},
+    {phrase:'Can I get a bag please?',meaning:'ഒരു bag തരാമോ?',when:'Shopping bag ചോദിക്കുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Can I get a bag please?'},{you:false,who:'കടക്കാരൻ',txt:'Here you go, madam.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you. Have a nice day!'}]},
+  ]},
+  travel:{ title:'🚌 യാത്ര', items:[
+    {phrase:'Where is the bus stop?',meaning:'Bus stop എവിടെ ആണ്?',when:'Bus stop ചോദിക്കുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Excuse me! Where is the bus stop?'},{you:false,who:'അവർ',txt:'Go straight, then turn left.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you so much!'}]},
+    {phrase:'Does this bus go to the market?',meaning:'ഈ ബസ് market ൽ പോകുമോ?',when:'Bus direction ഉറപ്പ് വരുത്തുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Does this bus go to the market?'},{you:false,who:'അവർ',txt:'Yes! Get down at the third stop.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you!'}]},
+    {phrase:'Please stop here.',meaning:'ദയവായി ഇവിടെ നിർത്തൂ.',when:'Auto / Taxi ൽ ഇറങ്ങേണ്ടിടം',dial:[{you:true,who:'നിങ്ങൾ',txt:'Please stop here. Near this shop.'},{you:false,who:'Driver',txt:'Yes madam.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you. How much?'}]},
+    {phrase:'How far is the hospital?',meaning:'ആശുപത്രി എത്ര ദൂരം ഉണ്ട്?',when:'ദൂരം ചോദിക്കുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'How far is the hospital from here?'},{you:false,who:'അവർ',txt:'About two kilometres.'},{you:true,who:'നിങ്ങൾ',txt:'Okay, I will take an auto. Thank you!'}]},
+  ]},
+  phone:{ title:'📞 ഫോൺ', items:[
+    {phrase:'Hello, who is speaking?',meaning:'ആരാണ് സംസാരിക്കുന്നത്?',when:'Phone വരുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Hello, who is speaking?'},{you:false,who:'അവർ',txt:'This is Ravi from the hospital.'},{you:true,who:'നിങ്ങൾ',txt:'Oh yes! How can I help you?'}]},
+    {phrase:'Please speak slowly.',meaning:'പതുക്കെ സംസാരിക്കൂ.',when:'വേഗം സംസാരിക്കുമ്പോൾ',dial:[{you:false,who:'അവർ',txt:'Your appointment is on Tuesday at ten.'},{you:true,who:'നിങ്ങൾ',txt:'Sorry, please speak slowly.'},{you:false,who:'അവർ',txt:'Tuesday. At. Ten. AM.'}]},
+    {phrase:'Can you call back later please?',meaning:'കഴിഞ്ഞ് call ചെയ്യൂ.',when:'Busy ആയിരിക്കുമ്പോൾ',dial:[{you:false,who:'അവർ',txt:'Is this a good time to talk?'},{you:true,who:'നിങ്ങൾ',txt:'I am busy now. Can you call back later?'},{you:false,who:'അവർ',txt:'Sure! In one hour.'}]},
+    {phrase:'I will call you back.',meaning:'ഞാൻ തിരിച്ച് call ചെയ്യാം.',when:'ഇപ്പോൾ സംസാരിക്കാൻ കഴിയില്ല',dial:[{you:true,who:'നിങ്ങൾ',txt:'I am at the doctor. I will call you back.'},{you:false,who:'അവർ',txt:'Okay, no problem.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you. Goodbye!'}]},
+  ]},
+  daily:{ title:'🏠 ദൈനംദിന ജീവിതം', items:[
+    {phrase:'Can you help me please?',meaning:'എന്നെ സഹായിക്കാമോ?',when:'ആരുടെ സഹായം ആവശ്യമായി വരുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Excuse me! Can you help me please?'},{you:false,who:'അവർ',txt:'Of course! What do you need?'},{you:true,who:'നിങ്ങൾ',txt:'I am looking for the post office.'}]},
+    {phrase:"I don't understand. Can you say that again?",meaning:'മനസ്സിലായില്ല. ഒന്നുകൂടി?',when:'മനസ്സിലാകാതെ വരുമ്പോൾ',dial:[{you:false,who:'അവർ',txt:'Fill this form and go to counter three.'},{you:true,who:'നിങ്ങൾ',txt:"I don't understand. Can you say that again?"},{you:false,who:'അവർ',txt:'Fill this form — then counter three.'}]},
+    {phrase:'Where is the nearest ATM?',meaning:'ATM എവിടെ ആണ്?',when:'ATM അന്വേഷിക്കുമ്പോൾ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Where is the nearest ATM?'},{you:false,who:'അവർ',txt:'Just around the corner, near the pharmacy.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you!'}]},
+    {phrase:'What time does it open?',meaning:'എത്ര മണിക്ക് തുറക്കും?',when:'Office / കട തുറക്കുന്ന സമയം',dial:[{you:true,who:'നിങ്ങൾ',txt:'What time does the office open?'},{you:false,who:'Guard',txt:'At nine AM, madam.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you! I will come back.'}]},
+    {phrase:'Please wait for a moment.',meaning:'ഒരു നിമിഷം കാത്തിരിക്കൂ.',when:'ആർക്കെങ്കിലും കാക്കാൻ',dial:[{you:false,who:'അവർ',txt:'Madam, can you sign here?'},{you:true,who:'നിങ്ങൾ',txt:'Please wait for a moment. I am coming.'},{you:false,who:'അവർ',txt:'Sure, take your time!'}]},
+  ]},
+  restaurant:{ title:'🍽️ ഹോട്ടലിൽ', items:[
+    {phrase:'Can I have the menu please?',meaning:'Menu card തരാമോ?',when:'Restaurant ൽ',dial:[{you:true,who:'നിങ്ങൾ',txt:'Can I have the menu please?'},{you:false,who:'Waiter',txt:'Of course! Here you go.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you.'}]},
+    {phrase:'I would like a cup of tea please.',meaning:'ഒരു cup ചായ കിട്ടുമോ?',when:'ഓർഡർ ചെയ്യുമ്പോൾ',dial:[{you:false,who:'Waiter',txt:'What can I get for you?'},{you:true,who:'നിങ്ങൾ',txt:'I would like a cup of tea please.'},{you:false,who:'Waiter',txt:'Coming right away!'}]},
+    {phrase:'Is this spicy?',meaning:'ഇതിൽ മുളക് കൂടുതൽ ഉണ്ടോ?',when:'ഓർഡർ ചെയ്യുന്നതിന് മുൻപ്',dial:[{you:true,who:'നിങ്ങൾ',txt:'Is this curry spicy?'},{you:false,who:'Waiter',txt:'A little. Would you like it mild?'},{you:true,who:'നിങ്ങൾ',txt:'Yes please, mild is fine.'}]},
+    {phrase:'Can I have the bill please?',meaning:'Bill കൊണ്ട് വരാമോ?',when:'ഭക്ഷണം കഴിഞ്ഞ ശേഷം',dial:[{you:true,who:'നിങ്ങൾ',txt:'Can I have the bill please?'},{you:false,who:'Waiter',txt:'Here is your bill, madam.'},{you:true,who:'നിങ്ങൾ',txt:'Thank you. The food was very nice!'}]},
+  ]},
+};
+const CAT_META={
+  intro:{emoji:'👋',label:'ആദ്യ പരിചയം'},doctor:{emoji:'🏥',label:'ഡോക്ടർ'},
+  shopping:{emoji:'🛒',label:'Shopping'},travel:{emoji:'🚌',label:'യാത്ര'},
+  phone:{emoji:'📞',label:'ഫോൺ'},daily:{emoji:'🏠',label:'ദൈനംദിന ജീവിതം'},
+  restaurant:{emoji:'🍽️',label:'ഹോട്ടലിൽ'},
+};
+
+// ════════════════════════════════════════
+//  CONVERSATION SCENARIOS
+// ════════════════════════════════════════
+const CONV_SCENARIOS = {
+  market:{
+    title:'🛒 Market ൽ',emoji:'🛒',
+    setting:'buying vegetables at the local market',
+    settingMl:'പച്ചക്കറി കടയിൽ',
+    turns:[
+      {role:'Shopkeeper / കടക്കാരൻ',says:'Good morning, madam! What can I get for you today?',saysMl:'ഗുഡ് മോർണിംഗ്! ഇന്ന് എന്ത് വേണം?',hint:'Greet back and say what vegetables you want to buy (e.g., tomatoes, onions, potatoes)'},
+      {role:'Shopkeeper / കടക്കാരൻ',says:'How many kilos of tomatoes do you want?',saysMl:'എത്ര കിലോ തക്കാളി വേണം?',hint:'Say the quantity you want — use a number + "kilo" or "kilogram"'},
+      {role:'Shopkeeper / കടക്കാരൻ',says:'That will be eighty rupees, madam.',saysMl:'അത് എൺപത് രൂപ ആകും.',hint:'Respond to the price — you can pay, say okay, or ask for a small discount'},
+      {role:'Shopkeeper / കടക്കാരൻ',says:'Here you go! Come again, madam.',saysMl:'ഇതാ! വീണ്ടും വരൂ.',hint:'Thank him and say goodbye politely'},
+    ]
+  },
+  hospital:{
+    title:'🏥 Hospital ൽ',emoji:'🏥',
+    setting:'registering at the hospital reception',
+    settingMl:'ആശുപത്രി reception ൽ',
+    turns:[
+      {role:'Receptionist',says:'Good morning! How can I help you?',saysMl:'ഗുഡ് മോർണിംഗ്! എന്ത് സഹായം ചെയ്യട്ടെ?',hint:'Say you are not feeling well and want to see a doctor. Say which type — general doctor or a specialist'},
+      {role:'Receptionist',says:'Do you have an appointment, or is this a walk-in?',saysMl:'Appointment ഉണ്ടോ, അതോ ഇപ്പോൾ walk-in ആണോ?',hint:'Say if you have an appointment or not. If walk-in, ask how long the wait is'},
+      {role:'Receptionist',says:'Can I have your name and phone number please?',saysMl:'നിങ്ങളുടെ പേരും ഫോൺ നമ്പറും തരാമോ?',hint:'Give your name clearly. You can make up any phone number. Speak clearly.'},
+      {role:'Receptionist',says:'The doctor will see you in about twenty minutes. Please take a seat.',saysMl:'ഏകദേശം ഇരുപത് മിനിറ്റ് കഴിഞ്ഞ് doctor കാണും. ദയവായി ഇരിക്കൂ.',hint:'Say thank you and confirm you understood — e.g., "Okay, twenty minutes. Thank you."'},
+    ]
+  },
+  teashop:{
+    title:'☕ Tea Shop ൽ',emoji:'☕',
+    setting:'ordering at a small tea shop or restaurant',
+    settingMl:'ചായ കടയിൽ ഓർഡർ ചെയ്യുമ്പോൾ',
+    turns:[
+      {role:'Shop Owner',says:'Good morning! What would you like?',saysMl:'ഗുഡ് മോർണിംഗ്! എന്ത് വേണം?',hint:'Greet and order what you want — tea, coffee, something to eat. Use "I would like..." or "Can I have..."'},
+      {role:'Shop Owner',says:'Milk tea or black tea?',saysMl:'പാൽ ചായ വേണോ അതോ black tea വേണോ?',hint:'Choose one — milk tea or black tea. You can also ask for less sugar.'},
+      {role:'Shop Owner',says:'Would you like anything to eat? We have biscuits and bread.',saysMl:'എന്തെങ്കിലും കഴിക്കാൻ വേണോ? Biscuit, bread ഉണ്ട്.',hint:'Say yes or no. If yes, say what you want. If no, say "No thank you, just the tea."'},
+      {role:'Shop Owner',says:'That will be thirty-five rupees please.',saysMl:'മുപ്പത്തഞ്ച് രൂപ ആകും.',hint:'Respond to the bill — say okay, hand over the money. You can say "Here you go" or "Keep the change."'},
+    ]
+  },
+  neighbor:{
+    title:'🏡 Neighbor ഉമായി',emoji:'🏡',
+    setting:'having a casual conversation with a neighbor',
+    settingMl:'അടുത്ത വീട്ടുകാരിയോടൊപ്പം',
+    turns:[
+      {role:'Neighbor',says:'Good morning! Where are you going so early?',saysMl:'ഗുഡ് മോർണിംഗ്! ഇത്ര നേരത്തെ എവിടെ?',hint:'Greet back and say where you are going — market, doctor, temple, or just for a walk'},
+      {role:'Neighbor',says:'Oh I see! How is your health these days? You looked tired last week.',saysMl:'ഓ! ഈ ദിവസം ആരോഗ്യം എങ്ങനെ? കഴിഞ്ഞ ആഴ്ച ക്ഷീണമുള്ളതായി കണ്ടു.',hint:'Talk about your health — say if you are better now or still not well. Be natural.'},
+      {role:'Neighbor',says:'Are your children coming for the holidays?',saysMl:'കുട്ടികൾ holidays ൽ വരുന്നുണ്ടോ?',hint:'Answer about your children — say if they are coming, when, or where they are now'},
+      {role:'Neighbor',says:'That is nice! Okay, I have to go. Take care!',saysMl:'അത് നന്ന്! ശരി, ഞഞ്ഞ് പോകണം. ശ്രദ്ധിക്കണേ!',hint:'Say goodbye warmly — wish her well, say take care, see you soon, etc.'},
+    ]
+  },
+  bus:{
+    title:'🚌 Bus / Auto ൽ',emoji:'🚌',
+    setting:'asking for directions and getting help in a bus or auto',
+    settingMl:'ബസ്സിൽ / Auto ൽ',
+    turns:[
+      {role:'Auto Driver',says:'Where do you want to go, madam?',saysMl:'എവിടെ പോകണം?',hint:'Tell the driver your destination clearly. You can add "quickly please" or "I am in a hurry."'},
+      {role:'Auto Driver',says:'That will be one hundred and fifty rupees.',saysMl:'നൂറ്റമ്പത് രൂപ ആകും.',hint:'Respond to the price — you can agree, or politely say it is too much and negotiate'},
+      {role:'Auto Driver',says:'Okay madam, we are here. This is your stop.',saysMl:'ഇതാ, ഇവിടെ എത്തി.',hint:'Pay and say thank you. You can say "Keep the change" if applicable, or ask for change.'},
+    ]
+  },
+  bank:{
+    title:'🏦 Bank ൽ',emoji:'🏦',
+    setting:'at the bank withdrawing money or asking a question',
+    settingMl:'Bank ൽ',
+    turns:[
+      {role:'Bank Staff',says:'Good morning! Please have a seat. How can I help you today?',saysMl:'ഗുഡ് മോർണിംഗ്! ഇരിക്കൂ. എന്ത് സഹായം?',hint:'Say what you need — withdraw money, check balance, or update your passbook. Be clear.'},
+      {role:'Bank Staff',says:'Can I see your passbook and ID please?',saysMl:'Passbook ഉം ID ഉം കാണിക്കാമോ?',hint:'Say you have them and hand them over. If you forgot something, say which one you forgot.'},
+      {role:'Bank Staff',says:'How much would you like to withdraw?',saysMl:'എത്ര രൂപ withdraw ചെയ്യണം?',hint:'Say the exact amount clearly — e.g., "Five thousand rupees please."'},
+      {role:'Bank Staff',says:'Please sign here, and here is your money. Have a good day!',saysMl:'ഇവിടെ sign ചെയ്യൂ. ഇതാ നിങ്ങളുടെ പണം. നല്ല ദിവസം ആകട്ടെ!',hint:'Thank them and say goodbye. You can also say "Thank you very much!"'},
+    ]
+  },
+};
+
+// strict critic prompt — no false praise
+const CONV_FEEDBACK_PROMPT = (setting, role, theirLine, herResponse) => `
+You are a strict but fair English language examiner. A Malayalam woman learning English has responded in a real conversation.
+
+SITUATION: She is ${setting}.
+${role} said: "${theirLine}"
+She responded: "${herResponse}"
+
+Evaluate her response. Be HONEST. Do NOT say "good" or "great" if it is not actually good. She is here to learn — false praise is harmful.
+
+Score 1 to 5:
+1 = Cannot be understood or completely wrong response
+2 = Very poor — major grammar mistakes or wrong type of response
+3 = Understandable but has clear errors or sounds unnatural
+4 = Good response with only minor mistakes
+5 = Natural, correct English — exactly what a native speaker would say
+
+Respond in EXACTLY this format, nothing else:
+SCORE: [1-5]
+CORRECT: [In Malayalam — what she got right. If nothing is right, write "ഒന്നും ശരിയായില്ല"]
+ERRORS: [List each specific error plainly. Example: "You said 'I am want tea' — wrong. Remove 'am'. Say 'I want tea'." If no errors, write "No errors"]
+BETTER: [The ideal natural English response she should have said]
+TIP: [One specific grammar or vocabulary tip in Malayalam — make it something she will remember]
+`.trim();
+
+const CHAT_SYSTEM = `You are a warm, patient English teacher for a Malayalam-speaking woman who knows basic words but needs help with real conversation.
+RULES: Always respond in BOTH English AND Malayalam. Use simple conversational English. Be encouraging but honest.
+Format: 🗣️ English: [response]\n🌸 Malayalam: [explanation]\n📝 Practice: [one phrase to repeat]`;
+
+const QUICK_CHIPS=[
+  {l:'👋 Introduce',t:'ഞാൻ ആദ്യമായി introduce ചെയ്യാൻ ആഗ്രഹിക്കുന്നു, ഇംഗ്ലീഷ് പഠിപ്പിക്കൂ'},
+  {l:'🏥 Doctor',   t:'ഡോക്ടറോട് ഇംഗ്ലീഷിൽ practice ചെയ്യണം'},
+  {l:'🛒 Shopping', t:'Shopping ൽ ഇംഗ്ലീഷ് practice ചെയ്യണം'},
+  {l:'🌟 Practice', t:'നമ്മൾ ഒരു simple conversation practice ചെയ്യുമോ?'},
+];
+
+// ════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════
+let curLesson=null,curIdx=0,progress={};
+let chatLang='ml-IN',chatHist=[],chatReady=false;
+let isChatMic=false,chatRec=null;
+let isLessonRec=false,lessonRec=null;
+let curScenario=null,convTurnIdx=0,isConvRec=false,convRec=null;
+
+// ════════════════════════════════════════
+//  BOOT
+// ════════════════════════════════════════
+window.onload=()=>{
+  progress=JSON.parse(localStorage.getItem('eng_pg')||'{}');
+  window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
+  renderCats(); renderScens(); renderStoryGrid();
+};
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ════════════════════════════════════════
+//  HOME
+// ════════════════════════════════════════
+function renderCats(){
+  const g=document.getElementById('catGrid'); g.innerHTML='';
+  Object.keys(CAT_META).forEach(k=>{
+    const m=CAT_META[k],l=LESSONS[k];
+    const done=progress[k]||0,total=l.items.length,pct=Math.round(done/total*100);
+    const b=document.createElement('button'); b.className='cat-btn';
+    b.innerHTML=`<span class="cat-em">${m.emoji}</span><span class="cat-nm">${m.label}</span><div class="cat-ct">${done}/${total} പൂർത്തി</div><div class="cat-bar"><div style="width:${pct}%"></div></div>`;
+    b.onclick=()=>openLesson(k); g.appendChild(b);
+  });
+}
+
+// ════════════════════════════════════════
+//  LESSONS
+// ════════════════════════════════════════
+function openLesson(k){curLesson=k;curIdx=0;document.getElementById('lesTitle').textContent=LESSONS[k].title;go('lessonScreen');renderCard();}
+function renderCard(){
+  const item=LESSONS[curLesson].items[curIdx],total=LESSONS[curLesson].items.length;
+  document.getElementById('lcPhrase').textContent='"'+item.phrase+'"';
+  document.getElementById('lcMeaning').textContent=item.meaning;
+  document.getElementById('lcWhen').textContent=item.when;
+  document.getElementById('lcDial').innerHTML=item.dial.map(d=>`<div class="d-line${d.you?' you':''}"><span class="d-who">${d.who}:</span><span class="d-txt">${d.txt}</span></div>`).join('');
+  document.getElementById('pgFill').style.width=((curIdx+1)/total*100)+'%';
+  document.getElementById('pgLbl').textContent=`${curIdx+1} / ${total}`;
+  document.getElementById('prevBtn').disabled=curIdx===0;
+  document.getElementById('nextBtn').disabled=curIdx===total-1;
+  hideFb(); resetTryBtn(); setTimeout(()=>tts(item.phrase),500);
+}
+function prevCard(){if(curIdx>0){curIdx--;renderCard();}}
+function nextCard(){
+  const total=LESSONS[curLesson].items.length;
+  if(curIdx<total-1){curIdx++;const done=progress[curLesson]||0;
+    if(curIdx+1>done){progress[curLesson]=curIdx+1;localStorage.setItem('eng_pg',JSON.stringify(progress));}
+    renderCard();}
+}
+function doListen(){
+  const item=LESSONS[curLesson].items[curIdx];
+  const btn=document.getElementById('lisBtn'); btn.style.opacity='.55';
+  tts(item.phrase,'en-US',0.78);
+  setTimeout(()=>{tts(item.dial.map(d=>d.txt).join(' ... '),'en-US',0.82);btn.style.opacity='1';},1800);
+}
+function doTry(){
+  if(!hasSR()){showFbErr('⚠️ Chrome / Edge ബ്രൗസർ ഉപയോഗിക്കൂ!');return;}
+  if(isLessonRec&&lessonRec){lessonRec.stop();return;}
+  const item=LESSONS[curLesson].items[curIdx]; hideFb(); setTryBtnRec(true);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  lessonRec=new SR(); lessonRec.lang='en-US'; lessonRec.interimResults=false; isLessonRec=true;
+  lessonRec.onresult=async(ev)=>{const said=ev.results[0][0].transcript;lessonRec=null;isLessonRec=false;setTryBtnRec(false);await handleLessonSpeech(item.phrase,said);};
+  lessonRec.onerror=(ev)=>{lessonRec=null;isLessonRec=false;setTryBtnRec(false);
+    if(ev.error==='not-allowed')showFbErr('🎙️ Chrome → 🔒 → Microphone → Allow ചെയ്യൂ.');
+    else if(ev.error==='no-speech')showFbErr('🔇 ശബ്ദം കേൾക്കാൻ കഴിഞ്ഞില്ല. ഒന്നുകൂടി ശ്രമിക്കൂ!');
+    else showFbErr('⚠️ Error: '+ev.error);};
+  lessonRec.onend=()=>{if(isLessonRec){isLessonRec=false;setTryBtnRec(false);}};
+  try{lessonRec.start();}catch(e){isLessonRec=false;setTryBtnRec(false);}
+}
+async function handleLessonSpeech(target,said){
+  showFbLoading(said);
+  try{const fb=await apiFeedback(buildLessonFbPrompt(target,said));showFbResult(said,fb);
+    if(/right|correct|perfect|great|excellent|well done/i.test(fb))setTimeout(()=>tts('Well done! Excellent!'),400);
+    else setTimeout(()=>tts(target,'en-US',0.72),800);
+  }catch(e){showFbResult(said,'⚠️ '+e.message);}
+}
+const buildLessonFbPrompt=(target,said)=>
+`A Malayalam woman tried to say: "${target}". She said: "${said}".
+Give SHORT feedback (2-3 lines). Be honest. If wrong, say so.
+Line 1: 🌸 [Malayalam — honest reaction]
+Line 2: 🗣️ [English feedback — correct or show exact mistake]
+Line 3: 💡 [specific tip or praise if correct]`;
+
+function setTryBtnRec(on){document.getElementById('tryBtn').classList.toggle('rec',on);document.getElementById('tryIc').textContent=on?'🔴':'🎤';document.getElementById('tryTx').textContent=on?'കേൾക്കുന്നു...':'ശ്രമിക്കൂ!';}
+function resetTryBtn(){setTryBtnRec(false);}
+function showFbLoading(said){const fb=document.getElementById('aiFb');document.getElementById('aiFbBody').innerHTML='<div class="ld"><span></span><span></span><span></span></div>';document.getElementById('heardLbl').textContent='🎤 നിങ്ങൾ പറഞ്ഞത്:';document.getElementById('heardTxt').textContent='"'+said+'"';fb.classList.add('show');fb.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function showFbResult(said,text){document.getElementById('aiFbBody').style.whiteSpace='pre-line';document.getElementById('aiFbBody').textContent=text;document.getElementById('heardLbl').textContent='🎤 നിങ്ങൾ പറഞ്ഞത്:';document.getElementById('heardTxt').textContent='"'+said+'"';}
+function showFbErr(msg){document.getElementById('aiFbBody').style.whiteSpace='pre-line';document.getElementById('aiFbBody').textContent=msg;document.getElementById('heardLbl').textContent='';document.getElementById('heardTxt').textContent='';document.getElementById('aiFb').classList.add('show');}
+function hideFb(){document.getElementById('aiFb').classList.remove('show');}
+
+// ════════════════════════════════════════
+//  CONVERSATION PRACTICE
+// ════════════════════════════════════════
+function renderScens(){
+  const g=document.getElementById('scenGrid'); g.innerHTML='';
+  Object.keys(CONV_SCENARIOS).forEach(k=>{
+    const s=CONV_SCENARIOS[k];
+    const b=document.createElement('button'); b.className='conv-scen-card';
+    b.innerHTML=`<span class="scen-em">${s.emoji}</span><div><span class="scen-nm">${s.title}</span><span class="scen-sub">${s.settingMl}</span><span class="scen-turns">${s.turns.length} conversation turns</span></div>`;
+    b.onclick=()=>openConv(k); g.appendChild(b);
+  });
+}
+
+function openConv(k){
+  curScenario=k; convTurnIdx=0;
+  const s=CONV_SCENARIOS[k];
+  document.getElementById('convTitle').textContent=s.title;
+  document.getElementById('convSetting').textContent=s.settingMl;
+  go('convScreen'); renderConvTurn();
+}
+
+function renderConvTurn(){
+  const s=CONV_SCENARIOS[curScenario];
+  const turn=s.turns[convTurnIdx];
+  const total=s.turns.length;
+
+  document.getElementById('convBadge').textContent=`${convTurnIdx+1}/${total}`;
+  document.getElementById('convRole').textContent=turn.role+' പറയുന്നു:';
+  document.getElementById('convSays').textContent='"'+turn.says+'"';
+  document.getElementById('convMl').textContent=turn.saysMl;
+  document.getElementById('convHintText').textContent=turn.hint;
+
+  // reset UI
+  document.getElementById('convSaid').classList.remove('show');
+  document.getElementById('convFb').classList.remove('show');
+  document.getElementById('convActions').style.display='none';
+  setConvMicIdle();
+
+  // auto-play what they said
+  setTimeout(()=>tts(turn.says,'en-US',0.8),600);
+}
+
+function convHear(){tts(CONV_SCENARIOS[curScenario].turns[convTurnIdx].says,'en-US',0.75);}
+
+function doConvSpeak(){
+  if(!hasSR()){showConvErr('⚠️ Chrome / Edge ബ്രൗസർ ഉപയോഗിക്കൂ!');return;}
+  if(isConvRec&&convRec){convRec.stop();return;}
+
+  document.getElementById('convSaid').classList.remove('show');
+  document.getElementById('convFb').classList.remove('show');
+  document.getElementById('convActions').style.display='none';
+  setConvMicRecording(true);
+
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  convRec=new SR(); convRec.lang='en-US'; convRec.interimResults=false; isConvRec=true;
+
+  convRec.onresult=async(ev)=>{
+    const said=ev.results[0][0].transcript;
+    convRec=null; isConvRec=false; setConvMicRecording(false);
+    await evaluateConvResponse(said);
+  };
+  convRec.onerror=(ev)=>{
+    convRec=null; isConvRec=false; setConvMicRecording(false);
+    if(ev.error==='not-allowed')showConvErr('🎙️ Chrome → 🔒 → Microphone → Allow ചെയ്യൂ.');
+    else if(ev.error==='no-speech')showConvErr('🔇 ശബ്ദം കേൾക്കാൻ കഴിഞ്ഞില്ല. ഒന്നുകൂടി ശ്രമിക്കൂ!');
+    else showConvErr('⚠️ Error: '+ev.error);
+  };
+  convRec.onend=()=>{if(isConvRec){isConvRec=false;setConvMicRecording(false);}};
+  try{convRec.start();}catch(e){isConvRec=false;setConvMicRecording(false);}
+}
+
+async function evaluateConvResponse(said){
+  const s=CONV_SCENARIOS[curScenario];
+  const turn=s.turns[convTurnIdx];
+
+  // show what she said + loading spinner
+  document.getElementById('convSaidText').textContent='"'+said+'"';
+  document.getElementById('convSaid').classList.add('show');
+  showConvFbLoading();
+
+  try{
+    const raw=await apiFeedback(CONV_FEEDBACK_PROMPT(s.setting, turn.role, turn.says, said));
+    renderConvFeedback(raw, said);
+  }catch(e){
+    showConvErr('⚠️ API Error: '+e.message);
+  }
+}
+
+function renderConvFeedback(raw, said){
+  // parse the structured response
+  const score  = (raw.match(/SCORE:\s*(\d)/)||['','3'])[1];
+  const correct= (raw.match(/CORRECT:\s*(.+?)(?=\nERRORS:|\nBETTER:|\nTIP:|$)/s)||['','—'])[1].trim();
+  const errors = (raw.match(/ERRORS:\s*(.+?)(?=\nBETTER:|\nTIP:|$)/s)||['','—'])[1].trim();
+  const better = (raw.match(/BETTER:\s*(.+?)(?=\nTIP:|$)/s)||['','—'])[1].trim();
+  const tip    = (raw.match(/TIP:\s*(.+?)$/s)||['','—'])[1].trim();
+  const sc=parseInt(score)||3;
+
+  // Score bar
+  const stars='⭐'.repeat(sc)+'☆'.repeat(5-sc);
+  const labels=['','😟 Score 1/5 — Try again','😕 Score 2/5 — Needs work','🙂 Score 3/5 — Okay, but errors','😊 Score 4/5 — Good!','🌟 Score 5/5 — Excellent!'];
+  const bar=document.getElementById('convScoreBar');
+  bar.className='conv-score-bar s'+sc;
+  document.getElementById('convStars').textContent=stars;
+  document.getElementById('convScoreLbl').textContent=labels[sc]||'';
+
+  // Sections
+  const secs=document.getElementById('convFbSections');
+  secs.innerHTML=`
+    <div class="fbs fbs-correct">
+      <div class="fbs-label">✅ ശരിയായത്</div>
+      <div class="fbs-text">${esc(correct)}</div>
+    </div>
+    <div class="fbs fbs-errors">
+      <div class="fbs-label">❌ Mistakes</div>
+      <div class="fbs-text">${esc(errors)}</div>
+    </div>
+    <div class="fbs fbs-better">
+      <div class="fbs-label">💬 ഇങ്ങനെ പറഞ്ഞിരുന്നെങ്കിൽ better ആകുമായിരുന്നു</div>
+      <div class="fbs-text">${esc(better)}</div>
+    </div>
+    <div class="fbs fbs-tip">
+      <div class="fbs-label">📚 Tip — ഓർത്തിരിക്കൂ</div>
+      <div class="fbs-text">${esc(tip)}</div>
+    </div>`;
+
+  document.getElementById('convFb').classList.add('show');
+
+  // Speak the better response so she can hear it
+  if(better&&better!=='—') setTimeout(()=>tts(better.replace(/["""]/g,''),'en-US',0.78),600);
+
+  // Show action buttons
+  const isLast = convTurnIdx===CONV_SCENARIOS[curScenario].turns.length-1;
+  document.getElementById('convNextBtn').textContent=isLast?'Scenario Complete 🎉':'അടുത്തത് →';
+  document.getElementById('convActions').style.display='flex';
+  document.getElementById('convFb').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showConvFbLoading(){
+  const fb=document.getElementById('convFb');
+  document.getElementById('convFbSections').innerHTML='<div class="ld"><span></span><span></span><span></span></div>';
+  document.getElementById('convScoreBar').className='conv-score-bar s3';
+  document.getElementById('convStars').textContent='';
+  document.getElementById('convScoreLbl').textContent='AI checking...';
+  fb.classList.add('show');
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function showConvErr(msg){
+  document.getElementById('convFbSections').innerHTML=`<div class="fbs fbs-errors"><div class="fbs-text">${esc(msg)}</div></div>`;
+  document.getElementById('convScoreBar').className='conv-score-bar s1';
+  document.getElementById('convStars').textContent='⚠️';
+  document.getElementById('convScoreLbl').textContent='Error';
+  document.getElementById('convFb').classList.add('show');
+  document.getElementById('convActions').style.display='flex';
+}
+
+function retryConvTurn(){
+  document.getElementById('convSaid').classList.remove('show');
+  document.getElementById('convFb').classList.remove('show');
+  document.getElementById('convActions').style.display='none';
+  setConvMicIdle();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function nextConvTurn(){
+  const total=CONV_SCENARIOS[curScenario].turns.length;
+  if(convTurnIdx<total-1){convTurnIdx++;renderConvTurn();window.scrollTo({top:0,behavior:'smooth'});}
+  else showConvComplete();
+}
+
+function showConvComplete(){
+  const s=CONV_SCENARIOS[curScenario];
+  // reuse the screen with a summary
+  document.getElementById('convScreen').innerHTML=`
+    <div style="padding:20px">
+      <div class="conv-complete">
+        <span class="big-em">🎉</span>
+        <h2>Conversation Complete!</h2>
+        <p>${s.title} — scenario പൂർത്തിയായി!<br>നിങ്ങൾ ${s.turns.length} turns practice ചെയ്തു.</p>
+        <p style="font-size:15px;color:var(--txl);margin-bottom:20px">ഓരോ ദിവസവും practice ചെയ്താൽ English വളരെ നന്നാകും!</p>
+        <button class="btn" style="background:linear-gradient(135deg,#1ABC9C,#16A085);color:#fff;font-size:17px;font-weight:800;padding:16px;border-radius:50px;width:100%;cursor:pointer;border:none;margin-bottom:12px" onclick="openConv('${curScenario}')">🔄 ഒന്നുകൂടി try ചെയ്യൂ</button>
+        <button class="btn" style="background:var(--white);border:2.5px solid #1ABC9C;color:#1ABC9C;font-size:17px;font-weight:800;padding:16px;border-radius:50px;width:100%;cursor:pointer" onclick="go('convSelectScreen')">← വേറൊരു scenario</button>
+      </div>
+    </div>`;
+}
+
+function setConvMicRecording(on){
+  isConvRec=on;
+  const btn=document.getElementById('convMicBtn');
+  const ic=document.getElementById('convMicIc');
+  const lbl=document.getElementById('convMicLbl');
+  if(!btn)return;
+  btn.classList.toggle('rec',on);
+  ic.textContent=on?'🔴':'🎤';
+  lbl.textContent=on?'കേൾക്കുന്നു... (ഒന്നുകൂടി tap ചെയ്താൽ നിർത്തും)':'ടാപ്പ് ചെയ്ത് ഇംഗ്ലീഷിൽ reply ചെയ്യൂ';
+}
+function setConvMicIdle(){setConvMicRecording(false);}
+
+// ════════════════════════════════════════
+//  API
+// ════════════════════════════════════════
+async function apiChat(messages){
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'API error '+r.status);}
+  return(await r.json()).content;
+}
+async function apiFeedback(prompt){
+  const r=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'API error '+r.status);}
+  return(await r.json()).content;
+}
+
+// ════════════════════════════════════════
+//  TTS
+// ════════════════════════════════════════
+function tts(text,lang='en-US',rate=0.88){
+  if(!text)return; window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang=lang; u.rate=rate; u.pitch=1.05;
+  const vv=window.speechSynthesis.getVoices();
+  const v=vv.find(v=>v.lang===lang&&/female/i.test(v.name))||vv.find(v=>v.lang===lang)||vv.find(v=>v.lang.startsWith(lang.split('-')[0]));
+  if(v)u.voice=v; window.speechSynthesis.speak(u);
+}
+
+// ════════════════════════════════════════
+//  CHAT
+// ════════════════════════════════════════
+function openChat(){go('chatScreen');if(!chatReady)initChat();}
+function initChat(){
+  chatReady=true;chatHist=[];
+  document.getElementById('chMsgs').innerHTML='';
+  renderQP();
+  addBotMsg(`🙏 നമസ്കാരം! ഞഞ്ഞ് നിങ്ങളുടെ ഇംഗ്ലീഷ് ടീച്ചർ ആണ്! 😊\n\n🗣️ English: Hello! Let us practice English together!\n🌸 Malayalam: മലയാളത്തിൽ ചോദിക്കൂ, ഞഞ്ഞ ഇംഗ്ലീഷ് പഠിപ്പിക്കാം.\n📝 Practice: "Hello teacher! I want to learn English."`,false);
+}
+function clearChat(){chatReady=false;initChat();}
+function renderQP(){
+  const w=document.getElementById('qpWrap'); w.innerHTML='';
+  QUICK_CHIPS.forEach(c=>{const b=document.createElement('button');b.className='qp';b.textContent=c.l;b.onclick=()=>{document.getElementById('chTa').value=c.t;sendMsg();};w.appendChild(b);});
+}
+function setLang(l){chatLang=l;document.getElementById('mlPill').classList.toggle('on',l==='ml-IN');document.getElementById('enPill').classList.toggle('on',l==='en-US');document.getElementById('chTa').placeholder=l==='ml-IN'?'ഇവിടെ ടൈപ്പ് ചെയ്യൂ...':'Type in English...';}
+function taEnter(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function toggleMic(){isChatMic?stopChatMic():startChatMic();}
+function startChatMic(){
+  if(!hasSR()){toast('⚠️ Chrome ബ്രൗസർ ഉപയോഗിക്കൂ!');return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  chatRec=new SR();chatRec.lang=chatLang;chatRec.interimResults=false;
+  chatRec.onstart=()=>{isChatMic=true;document.getElementById('micBtn').classList.add('on');document.getElementById('micBtn').textContent='🔴';};
+  chatRec.onresult=ev=>{document.getElementById('chTa').value=ev.results[0][0].transcript;stopChatMic();sendMsg();};
+  chatRec.onerror=chatRec.onend=()=>stopChatMic();
+  try{chatRec.start();}catch(e){stopChatMic();}
+}
+function stopChatMic(){if(chatRec){try{chatRec.stop();}catch(e){}chatRec=null;}isChatMic=false;document.getElementById('micBtn').classList.remove('on');document.getElementById('micBtn').textContent='🎤';}
+async function sendMsg(){
+  const ta=document.getElementById('chTa'),txt=ta.value.trim();if(!txt)return;ta.value='';
+  addUsrMsg(txt);chatHist.push({role:'user',content:txt});showTyping();
+  try{const messages=[{role:'system',content:CHAT_SYSTEM},...chatHist.slice(-8)];
+    const reply=await apiChat(messages);hideTyping();chatHist.push({role:'assistant',content:reply});addBotMsg(reply,true);
+  }catch(e){hideTyping();addBotMsg('⚠️ Error: '+e.message,false);}
+}
+function addUsrMsg(txt){const d=document.createElement('div');d.className='msg usr';d.innerHTML=`<div class="bub">${esc(txt)}</div>`;appendMsg(d);}
+function addBotMsg(txt,autoSpeak){
+  const d=document.createElement('div');d.className='msg bot';d.dataset.raw=txt;
+  d.innerHTML=`<div class="msg-nm">🤖 AI ടീച്ചർ</div><div class="bub">${esc(txt).replace(/\n/g,'<br>')}</div><button class="sp-btn" onclick="speakBot(this)">🔊 ഇംഗ്ലീഷ് കേൾക്കൂ</button>`;
+  appendMsg(d);
+  if(autoSpeak){const m=txt.match(/🗣️ English: (.+?)(?:\n|$)/);if(m)setTimeout(()=>tts(m[1].replace(/["""]/g,'')),350);}
+}
+function speakBot(btn){const raw=btn.parentElement.dataset.raw||'';const m=raw.match(/🗣️ English: (.+?)(?:\n|$)/)||raw.match(/📝 Practice: (.+?)(?:\n|$)/);tts(m?m[1].replace(/["""—]/g,''):raw.split('\n')[0]);}
+let typEl=null;
+function showTyping(){typEl=document.createElement('div');typEl.className='msg bot';typEl.innerHTML='<div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';appendMsg(typEl);}
+function hideTyping(){if(typEl){typEl.remove();typEl=null;}}
+function appendMsg(el){const c=document.getElementById('chMsgs');c.appendChild(el);c.scrollTop=c.scrollHeight;}
+
+// ════════════════════════════════════════
+//  UTILS
+// ════════════════════════════════════════
+// ════════════════════════════════════════
+//  STORIES
+// ════════════════════════════════════════
+const STORIES = {
+  cinderella:{
+    title:'Cinderella',titleMl:'സിൻഡ്രെല്ല',
+    emoji:'👸',scene:'👸 🎃 👠 🤴',color:'#E91E8C',
+    moral:'Kindness and goodness will always be rewarded.',moralMl:'നന്മയും ദയയും എല്ലായ്പ്പോഴും പ്രതിഫലം ലഭിക്കും.',
+    sentences:[
+      {en:'Once upon a time, in a small village, there lived a kind and beautiful girl named Cinderella.',ml:'ഒരിക്കൽ ഒരു ചെറിയ ഗ്രാമത്തിൽ സിൻഡ്രെല്ല എന്ന ദയയുള്ളതും മനോഹരവുമായ ഒരു പെൺകുട്ടി ജീവിച്ചിരുന്നു.'},
+      {en:'She lived with her stepmother and two stepsisters.',ml:'അവൾ തന്റെ രണ്ടാനമ്മയോടും രണ്ട് രണ്ടാൻ സഹോദരിമാരോടും ഒപ്പം ജീവിച്ചിരുന്നു.'},
+      {en:'Her stepmother was cruel and her stepsisters were very selfish.',ml:'അവളുടെ രണ്ടാനമ്മ ക്രൂരയും, സഹോദരിമാർ വളരെ സ്വാർഥികളും ആയിരുന്നു.'},
+      {en:'They made Cinderella do all the hard work in the house.',ml:'അവർ സിൻഡ്രെല്ലയെ വീട്ടിലെ എല്ലാ കഠിനജോലിയും ചെയ്യിപ്പിച്ചു.'},
+      {en:'She woke up early every morning and swept the floors.',ml:'അവൾ എല്ലാ ദിവസവും നേരത്തെ എഴുന്നേൽക്കുകയും തറ തൂക്കുകയും ചെയ്തു.'},
+      {en:'She cooked the food, washed the clothes, and cleaned the entire house.',ml:'അവൾ ഭക്ഷണം പാകം ചെയ്യുകയും, വസ്ത്രം കഴുകുകയും, വീടാകെ വൃത്തിയാക്കുകയും ചെയ്തു.'},
+      {en:'But Cinderella never complained. She was always kind and gentle.',ml:'എന്നാൽ സിൻഡ്രെല്ല ഒരിക്കലും പരാതി പറഞ്ഞില്ല. അവൾ എപ്പോഴും ദയാലുവും സൌമ്യയും ആയിരുന്നു.'},
+      {en:'One day, an invitation arrived from the royal palace.',ml:'ഒരു ദിവസം, രാജകൊട്ടാരത്തിൽ നിന്ന് ഒരു ക്ഷണക്കത്ത് വന്നു.'},
+      {en:'The king was holding a grand ball so that his son the prince could find a bride.',ml:'രാജകുമാരന് ഒരു വധു കണ്ടെത്തുന്നതിനായി രാജാവ് ഒരു മഹത്തായ നൃത്തമേള നടത്തുകയായിരുന്നു.'},
+      {en:'All the young women in the kingdom were invited.',ml:'രാജ്യത്തിലെ എല്ലാ യുവതികളും ക്ഷണിക്കപ്പെട്ടു.'},
+      {en:'Cinderella\'s stepsisters were very excited and bought beautiful new dresses.',ml:'സിൻഡ്രെല്ലയുടെ രണ്ടാൻ സഹോദരിമാർ വളരെ ഉത്സാഹത്തിൽ മനോഹരമായ പുതിയ വസ്ത്രങ്ങൾ വാങ്ങി.'},
+      {en:'Cinderella also wanted to go to the ball very much.',ml:'സിൻഡ്രെല്ലയ്ക്കും നൃത്തമേളയ്ക്ക് പോകണമെന്ന് വളരെ ആഗ്രഹമുണ്ടായിരുന്നു.'},
+      {en:'But her stepmother said, "No. You have to stay home and clean the house."',ml:'എന്നാൽ അവളുടെ രണ്ടാനമ്മ പറഞ്ഞു, "ഇല്ല. നീ വീട്ടിൽ നിന്ന് വൃത്തിയാക്കണം."'},
+      {en:'The stepsisters left for the ball, laughing and laughing.',ml:'രണ്ടാൻ സഹോദരിമാർ ചിരിച്ചുകൊണ്ട് നൃത്തമേളയ്ക്ക് പോയി.'},
+      {en:'Cinderella sat alone by the fireplace, feeling very sad.',ml:'സിൻഡ്രെല്ല തനിയെ അടുപ്പിനരികിൽ ഇരുന്ന്, വളരെ ദുഃഖിതയായി.'},
+      {en:'Suddenly, a bright light appeared and a kind fairy godmother stood before her.',ml:'പെട്ടെന്ന്, ഒരു തിളക്കമുള്ള വെളിച്ചം പ്രത്യക്ഷപ്പെട്ടു, ഒരു ദയയുള്ള ഗോഡ്മദർ അവളുടെ മുന്നിൽ നിന്നു.'},
+      {en:'"Do not be sad, my dear Cinderella," said the fairy godmother with a warm smile.',ml:'"ദുഃഖിക്കേണ്ട, എന്റെ പ്രിയ സിൻഡ്രെല്ലേ," ഗോഡ്മദർ ഊഷ്മളമായ പുഞ്ചിരിയോടെ പറഞ്ഞു.'},
+      {en:'She waved her magic wand and Cinderella\'s old torn dress became a beautiful golden gown.',ml:'അവൾ മാന്ത്രിക വടി ആട്ടി, സിൻഡ്രെല്ലയുടെ പഴഞ്ചൻ കീറിയ വസ്ത്രം മനോഹരമായ ഒരു സ്വർണ്ണ ഗൗൺ ആയി.'},
+      {en:'Her old shoes turned into beautiful sparkling glass slippers.',ml:'അവളുടെ പഴഞ്ചൻ ചെരിപ്പുകൾ മനോഹരമായ തിളങ്ങുന്ന ഗ്ലാസ് ചെരിപ്പുകൾ ആയി.'},
+      {en:'A pumpkin in the garden magically turned into a grand carriage.',ml:'തോട്ടത്തിലെ ഒരു മത്തങ്ങ മാന്ത്രികമായി ഒരു മഹത്തായ കാരേജ് ആയി.'},
+      {en:'Six little mice turned into six beautiful white horses.',ml:'ആറ് ചെറിയ എലികൾ ആറ് മനോഹരമായ വെള്ള കുതിരകൾ ആയി.'},
+      {en:'"You can go to the ball!" said the fairy godmother happily.',ml:'"നിനക്ക് നൃത്തമേളയ്ക്ക് പോകാം!" ഗോഡ്മദർ സന്തോഷത്തോടെ പറഞ്ഞു.'},
+      {en:'"But remember — you must come home before midnight. At the stroke of midnight, everything will change back."',ml:'"പക്ഷേ ഓർക്കണം — അർദ്ധരാത്രിക്ക് മുൻപ് വീട്ടിൽ തിരിച്ചെത്തണം. അർദ്ധരാത്രി ആകുമ്പോൾ, എല്ലാം മാറി പോകും."'},
+      {en:'Cinderella thanked her fairy godmother with all her heart and stepped into the carriage.',ml:'സിൻഡ്രെല്ല മനസ്സ് നിറഞ്ഞ് ഗോഡ്മദറിന് നന്ദി പറഞ്ഞ് കാരേജിൽ കയറി.'},
+      {en:'When she arrived at the palace, everyone stopped and stared.',ml:'അവൾ കൊട്ടാരത്തിൽ എത്തിയപ്പോൾ, എല്ലാവരും നിന്ന് നോക്കി.'},
+      {en:'She was the most beautiful woman anyone had ever seen.',ml:'ആരും ഇതുവരെ കണ്ടിട്ടുള്ളതിൽ ഏറ്റവും മനോഹരയായ സ്ത്രീ അവൾ ആയിരുന്നു.'},
+      {en:'The prince saw her from across the room and immediately walked towards her.',ml:'രാജകുമാരൻ മുറിയുടെ മറ്റേ ഭാഗത്ത് നിന്ന് അവളെ കണ്ട് ഉടനടി അടുത്തേക്ക് നടന്നു.'},
+      {en:'"Would you like to dance with me?" he asked with a kind smile.',ml:'"നിങ്ങൾ എന്നോടൊപ്പം നൃത്തം ചെയ്യുമോ?" അദ്ദേഹം ദയയുള്ള പുഞ്ചിരിയോടെ ചോദിച്ചു.'},
+      {en:'"Yes, I would love to," said Cinderella happily.',ml:'"അതെ, ഞാൻ സന്തോഷത്തോടെ ചെയ്യും," സിൻഡ്രെല്ല സന്തോഷത്തോടെ പറഞ്ഞു.'},
+      {en:'They danced together all evening and talked and laughed.',ml:'അവർ വൈകുന്നേരം മുഴുവൻ ഒരുമിച്ച് നൃത്തം ചെയ്യുകയും സംസാരിക്കുകയും ചിരിക്കുകയും ചെയ്തു.'},
+      {en:'The prince could not take his eyes off her. He thought she was wonderful.',ml:'രാജകുമാരന് അവളിൽ നിന്ന് കണ്ണ് തെറ്റിക്കാൻ കഴിഞ്ഞില്ല. അദ്ദേഹം അവൾ അത്ഭുതകരയാണ് എന്ന് കരുതി.'},
+      {en:'Cinderella was having the most wonderful time of her entire life.',ml:'സിൻഡ്രെല്ല തന്റെ ജീവിതത്തിലെ ഏറ്റവും മനോഹരമായ സമയം ആസ്വദിക്കുകയായിരുന്നു.'},
+      {en:'But then she heard the clock begin to strike. Bong! Bong! Bong!',ml:'പക്ഷേ അപ്പോൾ അവൾ ഘടികാരം മുഴങ്ങുന്നത് കേട്ടു. ബോങ്! ബോങ്! ബോങ്!'},
+      {en:'It was midnight! She remembered the fairy godmother\'s warning.',ml:'അർദ്ധരാത്രി ആയി! അവൾ ഗോഡ്മദറിന്റെ മുന്നറിയിപ്പ് ഓർത്തു.'},
+      {en:'"I must go!" she cried and ran out of the palace as fast as she could.',ml:'"ഞാൻ പോകണം!" അവൾ കരഞ്ഞ് കഴിയുന്നത്ര വേഗത്തിൽ കൊട്ടാരത്തിൽ നിന്ന് ഓടി.'},
+      {en:'As she ran down the steps, one of her glass slippers fell off.',ml:'അവൾ പടികൾ ഇറങ്ങി ഓടുമ്പോൾ, ഒരു ഗ്ലാസ് ചെരിപ്പ് ഊർന്നു വീണു.'},
+      {en:'The prince ran after her, but she had completely disappeared into the night.',ml:'രാജകുമാരൻ അവളെ പിന്തുടർന്ന് ഓടി, പക്ഷേ അവൾ രാത്രിയിൽ പൂർണ്ണമായും അദൃശ്യയായി.'},
+      {en:'He found only the tiny glass slipper lying on the palace steps.',ml:'കൊട്ടാരത്തിന്റെ പടിയിൽ ഒരു ചെറിയ ഗ്ലാസ് ചെരിപ്പ് മാത്രം കണ്ടെത്തി.'},
+      {en:'The next day, the prince went to every single house in the whole kingdom.',ml:'അടുത്ത ദിവസം, രാജകുമാരൻ മുഴുവൻ രാജ്യത്തിലും ഓരോ വീടും സന്ദർശിച്ചു.'},
+      {en:'He wanted to find the girl whose foot would fit perfectly in the glass slipper.',ml:'ഗ്ലാസ് ചെരിപ്പ് കൃത്യമായി ചേരുന്ന പെൺകുട്ടിയെ കണ്ടെത്തണമെന്ന് അദ്ദേഹം ആഗ്രഹിച്ചു.'},
+      {en:'Finally, the prince came to Cinderella\'s house.',ml:'ഒടുവിൽ, രാജകുമാരൻ സിൻഡ്രെല്ലയുടെ വീട്ടിൽ എത്തി.'},
+      {en:'The two stepsisters tried to squeeze their feet into the slipper, but it was too small for them.',ml:'രണ്ട് രണ്ടാൻ സഹോദരിമാർ ചെരിപ്പിൽ കാൽ കടത്താൻ ശ്രമിച്ചു, പക്ഷേ അത് അവർക്ക് വളരെ ചെറുതായിരുന്നു.'},
+      {en:'"Is there anyone else in this house?" asked the prince.',ml:'"ഈ വീട്ടിൽ വേറെ ആരെങ്കിലും ഉണ്ടോ?" രാജകുമാരൻ ചോദിച്ചു.'},
+      {en:'"No," said the stepmother quickly. But the prince had already seen Cinderella in the corner.',ml:'"ഇല്ല," രണ്ടാനമ്മ വേഗം പറഞ്ഞു. പക്ഷേ രാജകുമാരൻ ഒരു മൂലയിൽ സിൻഡ്രെല്ലയെ ഇതിനോടകം കണ്ടുകഴിഞ്ഞിരുന്നു.'},
+      {en:'"May I try the slipper?" asked Cinderella softly.',ml:'"ഞാൻ ചെരിപ്പ് ഒന്ന് ഇടട്ടേ?" സിൻഡ്രെല്ല പതുക്കെ ചോദിച്ചു.'},
+      {en:'She sat down and slipped the glass slipper onto her foot. It fitted perfectly!',ml:'അവൾ ഇരുന്ന് ഗ്ലാസ് ചെരിപ്പ് കാലിൽ ഇട്ടു. അത് കൃത്യമായി ചേർന്നു!'},
+      {en:'The prince was overjoyed. "It is you! I have found you at last!"',ml:'രാജകുമാരന് സന്തോഷം അടക്കാൻ കഴിഞ്ഞില്ല. "നിങ്ങൾ തന്നെ! ഒടുവിൽ ഞാൻ നിങ്ങളെ കണ്ടെത്തി!"'},
+      {en:'Cinderella and the prince were married and there was a great celebration.',ml:'സിൻഡ്രെല്ലയും രാജകുമാരനും വിവാഹിതരായി, ഒരു മഹത്തായ ആഘോഷം നടന്നു.'},
+      {en:'Cinderella had a kind heart and she forgave her stepmother and stepsisters.',ml:'സിൻഡ്രെല്ലക്ക് ദയയുള്ള ഹൃദയം ഉണ്ടായിരുന്നു, അവൾ തന്റെ രണ്ടാനമ്മയ്ക്കും സഹോദരിമാർക്കും ക്ഷമ നൽകി.'},
+      {en:'And Cinderella and her prince lived happily ever after.',ml:'സിൻഡ്രെല്ലയും രാജകുമാരനും പിന്നീട് സന്തോഷത്തോടെ ജീവിച്ചു.'},
+    ]
+  },
+  snowwhite:{
+    title:'Snow White',titleMl:'സ്നോ വൈറ്റ്',
+    emoji:'🍎',scene:'👸 🪞 🍎 🤴',color:'#E74C3C',
+    moral:'Beauty on the outside means nothing — a good heart is true beauty.',moralMl:'പുറമേ കാണുന്ന സൗന്ദര്യം ഒന്നുമല്ല — നല്ല ഹൃദയമാണ് യഥാർഥ സൗന്ദര്യം.',
+    sentences:[
+      {en:'Once upon a time, in a faraway kingdom, there lived a beautiful queen.',ml:'ഒരിക്കൽ ഒരു ദൂരദേശ രാജ്യത്ത് ഒരു മനോഹരമായ രാജ്ഞി ജീവിച്ചിരുന്നു.'},
+      {en:'One cold winter morning, she was sewing beside her window.',ml:'ഒരു തണുത്ത ശൈത്യകാല പ്രഭാതത്തിൽ, അവൾ ജനലരികിൽ ത느ൽ പണി ചെയ്യുകയായിരുന്നു.'},
+      {en:'She accidentally pricked her finger and three drops of blood fell onto the white snow outside.',ml:'അബദ്ധത്തിൽ അവൾ വിരൽ കുത്തി, പുറത്ത് വെള്ള മഞ്ഞിൽ മൂന്ന് തുള്ളി രക്തം വീണു.'},
+      {en:'She looked at the red blood on the white snow and made a wish.',ml:'അവൾ വെള്ള മഞ്ഞിൽ ചുവന്ന രക്തം നോക്കി ഒരു ആഗ്രഹം പ്രകടിപ്പിച്ചു.'},
+      {en:'"I wish for a daughter with lips as red as blood, skin as white as snow, and hair as black as night."',ml:'"രക്തം പോലെ ചുവന്ന അധരങ്ങളും, മഞ്ഞ് പോലെ വെളുത്ത ചർമ്മവും, രാത്രി പോലെ കറുത്ത മുടിയുമുള്ള ഒരു മകൾ ഉണ്ടാകണം."'},
+      {en:'Soon the queen had a baby girl who was exactly as she had wished.',ml:'ഉടൻ, ആഗ്രഹിച്ചതുപോലെ ഒരു ഇളം പെൺകുഞ്ഞ് രാജ്ഞിക്ക് ജനിച്ചു.'},
+      {en:'They named her Snow White because of her beautiful snow-white skin.',ml:'അവളുടെ മനോഹരമായ മഞ്ഞ്-വെള്ള ചർമ്മം കാരണം അവൾക്ക് സ്നോ വൈറ്റ് എന്ന് പേര് ഇട്ടു.'},
+      {en:'But sadly, the queen became very ill and died shortly after.',ml:'എന്നാൽ ദുഃഖകരമായ കാര്യം, രാജ്ഞി ഗുരുതരമായ അസുഖം പിടിപെട്ടു, ഉടൻ മരിച്ചു.'},
+      {en:'After some time, the king married again.',ml:'കുറച്ച് കഴിഞ്ഞ്, രാജാവ് വീണ്ടും വിവാഹം കഴിച്ചു.'},
+      {en:'The new queen was very beautiful, but she was also very cruel and terribly jealous.',ml:'പുതിയ രാജ്ഞി വളരെ സുന്ദരിയായിരുന്നു, പക്ഷേ അവൾ വളരെ ക്രൂരിയും ഭയങ്കര അസൂയക്കാരിയും ആയിരുന്നു.'},
+      {en:'She had a magic mirror hanging on her wall.',ml:'അവളുടെ ചുമരിൽ ഒരു മാന്ത്രിക കണ്ണാടി തൂക്കിയിരുന്നു.'},
+      {en:'Every single morning she stood before the mirror and asked, "Mirror, mirror on the wall, who is the fairest of them all?"',ml:'എല്ലാ ദിവസവും കാലത്ത് അവൾ കണ്ണാടിക്ക് മുന്നിൽ നിന്ന് ചോദിക്കും, "കണ്ണാടിയേ, ചുമരിലെ കണ്ണാടിയേ, ഈ ലോകത്ത് ഏറ്റവും സുന്ദരി ആര്?"'},
+      {en:'And every morning the mirror replied, "You are the fairest in all the land, my queen."',ml:'എല്ലാ ദിവസവും കണ്ണാടി മറുപടി നൽകി, "ഈ ഭൂമിയിൽ ഏറ്റവും സുന്ദരി നിങ്ങൾ തന്നെ, റാണിയേ."'},
+      {en:'But one morning, the mirror gave a different answer.',ml:'എന്നാൽ ഒരു ദിവസം, കണ്ണാടി വ്യത്യസ്ത ഉത്തരം നൽകി.'},
+      {en:'"Snow White is the fairest of them all," said the mirror.',ml:'"സ്നോ വൈറ്റ് ആണ് ഏറ്റവും സുന്ദരി," കണ്ണാടി പറഞ്ഞു.'},
+      {en:'The queen was filled with rage and jealousy.',ml:'രാജ്ഞി കോപവും അസൂയയും കൊണ്ട് നിറഞ്ഞു.'},
+      {en:'She ordered a huntsman to take Snow White deep into the forest and kill her.',ml:'അവൾ ഒരു വേട്ടക്കാരനോട് സ്നോ വൈറ്റിനെ കാടിന്റെ ആഴത്തിൽ കൊണ്ടുപോയി കൊല്ലാൻ കൽപ്പിച്ചു.'},
+      {en:'The huntsman took Snow White into the dark forest.',ml:'വേട്ടക്കാരൻ സ്നോ വൈറ്റിനെ ഇരുണ്ട കാട്ടിലേക്ക് കൊണ്ടുപോയി.'},
+      {en:'But he could not bring himself to hurt the innocent girl.',ml:'എന്നാൽ നിരപരാധിയായ ആ കുട്ടിയെ ദ്രോഹിക്കാൻ അദ്ദേഹത്തിന് മനസ്സ് വന്നില്ല.'},
+      {en:'"Run away, child, and never come back to this kingdom," he told her.',ml:'"ഓടി രക്ഷപ്പെടൂ, കുട്ടി, ഈ രാജ്യത്ത് ഒരിക്കലും തിരിച്ചു വരരുത്," അദ്ദേഹം അവളോട് പറഞ്ഞു.'},
+      {en:'Snow White ran deeper and deeper into the dark forest, frightened and alone.',ml:'സ്നോ വൈറ്റ് ഭയന്ന്, ഒറ്റയ്ക്ക് ഇരുണ്ട കാട്ടിൽ കൂടുതൽ ആഴത്തിൽ ഓടി.'},
+      {en:'Finally, she came upon a tiny little cottage hidden among the trees.',ml:'ഒടുവിൽ, മരങ്ങൾക്കിടയിൽ ഒളിഞ്ഞ് കിടക്കുന്ന ഒരു ചെറിയ കുടിൽ അവൾ കണ്ടു.'},
+      {en:'She knocked on the door, but nobody answered. So she went inside.',ml:'അവൾ വാതിൽ മുട്ടി, പക്ഷേ ആരും ഉത്തരം നൽകിയില്ല. അതിനാൽ അവൾ ഉള്ളിൽ കയറി.'},
+      {en:'Inside she found seven tiny chairs, seven tiny plates, and seven tiny little beds all in a row.',ml:'ഉള്ളിൽ ഒരു നിരയിൽ ഏഴ് ചെറിയ കസേരകളും, ഏഴ് ചെറിയ പ്ലേറ്റുകളും, ഏഴ് ചെറിയ കട്ടിലുകളും കണ്ടു.'},
+      {en:'She ate a little bread and drank a little water, then lay down on one of the little beds and fell fast asleep.',ml:'അവൾ അൽപ്പം റൊട്ടി കഴിച്ചു, അൽപ്പം വെള്ളം കുടിച്ചു, പിന്നെ ഒരു ചെറിയ കട്ടിലിൽ കിടന്ന് ഉറങ്ങിപ്പോയി.'},
+      {en:'Later that evening, seven dwarfs came marching home from their work in the mines.',ml:'ആ സന്ധ്യക്ക്, ഏഴ് കുള്ളന്മാർ ഖനിയിൽ ജോലി കഴിഞ്ഞ് വരി വരിയായി വീട്ടിലേക്ക് വന്നു.'},
+      {en:'They were very surprised to find Snow White sleeping in their house.',ml:'സ്നോ വൈറ്റ് അവരുടെ വീട്ടിൽ ഉറങ്ങുന്നത് കണ്ട് അവർ വളരെ അദ്ഭുതപ്പെട്ടു.'},
+      {en:'"How beautiful she is!" whispered one of the dwarfs.',ml:'"അവൾ എത്ര മനോഹരിയാണ്!" ഒരു കുള്ളൻ ഒതുക്കി പറഞ്ഞു.'},
+      {en:'When Snow White woke up, she was frightened, but the dwarfs were very kind to her.',ml:'സ്നോ വൈറ്റ് ഉണർന്നപ്പോൾ അവൾ ഭയന്നു, എന്നാൽ കുള്ളന്മാർ അവളോട് വളരെ ദയയുള്ളവർ ആയിരുന്നു.'},
+      {en:'She told them her story and they listened with sadness.',ml:'അവൾ അവർക്ക് തന്റെ കഥ പറഞ്ഞു, അവർ ദുഃഖത്തോടെ കേട്ടു.'},
+      {en:'"You can live here with us," said the dwarfs. "But please be careful — never open the door to any stranger."',ml:'"നിനക്ക് ഞങ്ങളോടൊപ്പം ഇവിടെ താമസിക്കാം," കുള്ളന്മാർ പറഞ്ഞു. "പക്ഷേ ദയവായി ശ്രദ്ധിക്കൂ — ഒരു അപരിചിതനും വാതിൽ തുറന്ന് കൊടുക്കരുത്."'},
+      {en:'Back at the palace, the evil queen stood before her mirror again.',ml:'കൊട്ടാരത്തിൽ, ദുഷ്ട രാജ്ഞി വീണ്ടും കണ്ണാടിക്ക് മുന്നിൽ നിന്നു.'},
+      {en:'The mirror told her that Snow White was still alive, living with seven dwarfs in the forest.',ml:'കണ്ണാടി അവളോട് പറഞ്ഞു, സ്നോ വൈറ്റ് ഇപ്പോഴും ജീവനോടെ, കാട്ടിലെ ഏഴ് കുള്ളന്മാരോടൊപ്പം ജീവിക്കുന്നു.'},
+      {en:'The queen was furious. She disguised herself as a very old woman.',ml:'രാജ്ഞി ഭ്രാന്ത് പിടിച്ചു. അവൾ ഒരു വൃദ്ധ സ്ത്രീ വേഷം ധരിച്ചു.'},
+      {en:'She made a poisoned apple — it was red and juicy and beautiful on the outside, but deadly inside.',ml:'അവൾ ഒരു വിഷം കലർന്ന ആപ്പിൾ ഉണ്ടാക്കി — പുറത്ത് ചുവന്ന്, നീരുള്ള, മനോഹരമായ ആപ്പിൾ, പക്ഷേ ഉള്ളിൽ മാരകം.'},
+      {en:'She went to the cottage and knocked on the door.',ml:'അവൾ കുടിലിൽ ചെന്ന് വാതിൽ മുട്ടി.'},
+      {en:'"Would you like a sweet apple, my dear?" she called out in a friendly voice.',ml:'"ഒരു മധുരമുള്ള ആപ്പിൾ വേണോ, പ്രിയേ?" അവൾ സ്നേഹകരമായ ശബ്ദത്തിൽ വിളിച്ചു.'},
+      {en:'Snow White forgot the dwarfs\' warning. She opened the door and took the apple.',ml:'സ്നോ വൈറ്റ് കുള്ളന്മാരുടെ മുന്നറിയിപ്പ് മറന്നു. അവൾ വാതിൽ തുറന്ന് ആപ്പിൾ വാങ്ങി.'},
+      {en:'She took one small bite and immediately fell to the ground.',ml:'ഒരു ചെറിയ കടി കടിച്ചതും ഉടനടി അവൾ നിലത്ത് വീണു.'},
+      {en:'When the dwarfs came home that evening, they found Snow White lying on the floor and could not wake her up.',ml:'ആ സന്ധ്യക്ക് കുള്ളന്മാർ വീട്ടിൽ വന്നപ്പോൾ, സ്നോ വൈറ്റ് നിലത്ത് കിടക്കുന്നത് കണ്ടു, ഉണർത്താൻ കഴിഞ്ഞില്ല.'},
+      {en:'They were heartbroken. They placed her gently in a beautiful glass box in the forest.',ml:'അവർ ഹൃദയം തകർന്ന് നിന്നു. അവർ അവളെ സൌമ്യമായി കാട്ടിൽ ഒരു മനോഹരമായ ഗ്ലാസ് പെട്ടിയിൽ കിടത്തി.'},
+      {en:'One day, a handsome young prince was riding through the forest.',ml:'ഒരു ദിവസം, ഒരു ചെറുപ്പക്കാരൻ സുന്ദരനായ രാജകുമാരൻ കാട്ടിലൂടെ കുതിര ഓടിക്കുകയായിരുന്നു.'},
+      {en:'He saw Snow White in the glass box and thought she was the most beautiful girl he had ever seen.',ml:'അദ്ദേഹം ഗ്ലാസ് പെട്ടിയിൽ സ്നോ വൈറ്റിനെ കണ്ട്, ഇതുവരെ കണ്ടതിൽ ഏറ്റവും മനോഹരിയായ പെൺകുട്ടി അവൾ ആണ് എന്ന് കരുതി.'},
+      {en:'He gently leaned down and kissed her on her cheek.',ml:'അദ്ദേഹം സൌമ്യമായി കുനിഞ്ഞ് അവളുടെ കവിളിൽ ഒരു ചുംബനം നൽകി.'},
+      {en:'At that very moment, Snow White opened her eyes and woke up.',ml:'ആ നിമിഷം, സ്നോ വൈറ്റ് കണ്ണ് തുറന്ന് ഉണർന്നു.'},
+      {en:'The piece of poisoned apple fell from her lips and she was completely well again.',ml:'അധരത്തിൽ നിന്ന് വിഷം കലർന്ന ആപ്പിളിന്റെ കഷ്ണം വീണു, അവൾ പൂർണ്ണമായും ഭേദമായി.'},
+      {en:'The prince asked Snow White to marry him, and she happily agreed.',ml:'രാജകുമാരൻ സ്നോ വൈറ്റിനോട് വിവാഹ നിർദ്ദേശം വെച്ചു, അവൾ സന്തോഷത്തോടെ സമ്മതിച്ചു.'},
+      {en:'The evil queen was punished for her wickedness.',ml:'ദുഷ്ട രാജ്ഞി തന്റെ ദുഷ്ടതയ്ക്ക് ശിക്ഷ ലഭിച്ചു.'},
+      {en:'And Snow White and her prince lived happily ever after.',ml:'സ്നോ വൈറ്റും രാജകുമാരനും പിന്നീട് സന്തോഷത്തോടെ ജീവിച്ചു.'},
+    ]
+  },
+  jack:{
+    title:'Jack and the Beanstalk',titleMl:'ജാക്കും ബീൻ ചെടിയും',
+    emoji:'🌱',scene:'🌱 ☁️ 🏰 🪙',color:'#27AE60',
+    moral:'Bravery and quick thinking can change your fortune.',moralMl:'ധൈര്യവും ബുദ്ധിയും നിങ്ങളുടെ ഭാഗ്യം മാറ്റും.',
+    sentences:[
+      {en:'Once upon a time, a boy named Jack lived with his poor mother in a small house.',ml:'ഒരിക്കൽ ജാക്ക് എന്ന ഒരു പയ്യൻ ഒരു ചെറിയ വീട്ടിൽ തന്റെ ദരിദ്രിയായ അമ്മയോടൊപ്പം ജീവിച്ചിരുന്നു.'},
+      {en:'They had very little food and no money at all.',ml:'അവർക്ക് ഭക്ഷണം വളരെ കുറവും, പണം ഒട്ടും ഇല്ലായിരുന്നു.'},
+      {en:'The only thing they had was an old cow.',ml:'അവർക്ക് ഉണ്ടായിരുന്ന ഒരേ ഒരു വസ്തു ഒരു പഴഞ്ചൻ പശു ആയിരുന്നു.'},
+      {en:'One day, his mother said sadly, "Jack, we have no choice. We must sell our cow to buy food."',ml:'ഒരു ദിവസം, അമ്മ ദുഃഖത്തോടെ പറഞ്ഞു, "ജാക്ക്, നമുക്ക് വഴിയില്ല. ഭക്ഷണം വാങ്ങാൻ നമ്മുടെ പശുവിനെ വിൽക്കണം."'},
+      {en:'Jack took the old cow and walked to the market.',ml:'ജാക്ക് പഴഞ്ചൻ പശുവിനെ കൂട്ടി ചന്തയ്ക്ക് നടന്നു.'},
+      {en:'On the way, he met a funny looking old man sitting by the road.',ml:'വഴിയിൽ, റോഡരികിൽ ഇരിക്കുന്ന ഒരു വിചിത്രരൂപിയായ വൃദ്ധൻ അദ്ദേഹത്തെ കണ്ടു.'},
+      {en:'"I will give you these five magic beans in exchange for your cow," said the old man.',ml:'"നിന്റെ പശുവിന് പകരമായി ഈ അഞ്ച് മാന്ത്രിക ബീൻ ഞാൻ തരാം," വൃദ്ധൻ പറഞ്ഞു.'},
+      {en:'Jack thought the beans sounded wonderful and agreed at once.',ml:'ബീൻ അത്ഭുതകരമായി തോന്നി, ജാക്ക് ഉടനടി സമ്മതിച്ചു.'},
+      {en:'When Jack came home with the beans instead of money, his mother was furious.',ml:'ജാക്ക് പണത്തിന് പകരം ബീൻ കൊണ്ടുവന്നപ്പോൾ, അമ്മ ഭ്രാന്ത് പിടിച്ചു.'},
+      {en:'"Magic beans? You foolish boy! You were tricked!" she cried and threw the beans out of the window.',ml:'"മാന്ത്രിക ബീൻ? നീ വിഡ്ഢി! നിന്നെ കബളിപ്പിച്ചു!" അവൾ കരഞ്ഞ് ജനൽ വഴി ബീൻ പുറത്ത് എറിഞ്ഞു.'},
+      {en:'That night they went to bed with nothing to eat, feeling miserable.',ml:'ആ രാത്രി ഒന്നും കഴിക്കാതെ, ദുഃഖത്തോടെ ഉറങ്ങാൻ കിടന്നു.'},
+      {en:'But the next morning, Jack looked out of his window and could not believe his eyes.',ml:'എന്നാൽ പ്രഭാതത്തിൽ, ജാക്ക് ജനൽ വഴി നോക്കി, കണ്ണ് വിശ്വസിക്കാൻ കഴിഞ്ഞില്ല.'},
+      {en:'An enormous beanstalk had grown overnight, reaching all the way up into the clouds!',ml:'ഒറ്റ രാത്രിക്കുള്ളിൽ ഒരു ഭീകര ബീൻ ചെടി വളർന്ന്, മേഘങ്ങൾ വരെ എത്തി!'},
+      {en:'Jack was amazed. Without thinking twice, he began to climb.',ml:'ജാക്ക് അദ്ഭുതപ്പെട്ടു. ആലോചിക്കാതെ, അവൻ കയറാൻ തുടങ്ങി.'},
+      {en:'He climbed and climbed for a very long time until he reached the top.',ml:'അവൻ ഒരുപാട് നേരം കയറി, ഒടുവിൽ മുകളിൽ എത്തി.'},
+      {en:'There in the clouds was a strange and magical land.',ml:'മേഘങ്ങൾക്കിടയിൽ ഒരു വിചിത്രവും മാന്ത്രികവുമായ ദേശം ഉണ്ടായിരുന്നു.'},
+      {en:'In the distance he could see an enormous castle, bigger than anything he had ever seen.',ml:'ദൂരത്ത് ഇതുവരെ കണ്ടതിൽ ഏറ്റവും വലിയ ഒരു ഭീകര കൊട്ടാരം കാണാൻ കഴിഞ്ഞു.'},
+      {en:'Jack walked bravely up to the huge castle door and knocked.',ml:'ജാക്ക് ധൈര്യത്തോടെ ആ ഭീകര കൊട്ടാര വാതിലിനടുത്ത് ചെന്ന് മുട്ടി.'},
+      {en:'The door opened and an enormous giant woman stood there, looking down at him.',ml:'വാതിൽ തുറന്നു, ഒരു ഭീകര ഭീമൻ സ്ത്രീ അവിടെ നിന്ന് ജാക്കിനെ നോക്കി.'},
+      {en:'"Please, can you give me something to eat? I am very hungry," said Jack politely.',ml:'"ദയവായി, എനിക്ക് കുറച്ച് ഭക്ഷണം തരാമോ? എനിക്ക് വളരെ വിശക്കുന്നു," ജാക്ക് മര്യാദയോടെ ചോദിച്ചു.'},
+      {en:'The giant woman felt sorry for him and brought him some bread and milk.',ml:'ഭീമൻ സ്ത്രീക്ക് അവനോട് അനുകമ്പ തോന്നി, കുറച്ച് റൊട്ടിയും പാലും കൊണ്ടു വന്നു.'},
+      {en:'Suddenly the whole castle shook and they heard a thundering voice: "FEE FI FO FUM!"',ml:'പെട്ടെന്ന് കൊട്ടാരം ആകെ കുലുങ്ങി, ഒരു ഇടിമുഴക്കം പോലുള്ള ശബ്ദം കേട്ടു, "ഫീ ഫൈ ഫോ ഫം!"'},
+      {en:'"That is my husband, the giant! Quick — hide inside this pot!" whispered the woman.',ml:'"അത് എന്റെ ഭർത്താവ്, ഭീമൻ! വേഗം — ഈ പാത്രത്തിൽ ഒളിക്കൂ!" ആ സ്ത്രീ ഒതുക്കി പറഞ്ഞു.'},
+      {en:'Jack quickly hid inside the big pot and held his breath.',ml:'ജാക്ക് വേഗം വലിയ പാത്രത്തിൽ ഒളിച്ചു, ശ്വാസം അടക്കി.'},
+      {en:'The giant came stomping in. He was absolutely enormous.',ml:'ഭീമൻ ഇടി കൊണ്ടുവന്ന് കയറി. ഭീകരമായ വലിപ്പം ഉള്ളവൻ ആയിരുന്നു.'},
+      {en:'He sat down at his table. He had with him a big bag full of gold coins.',ml:'അദ്ദേഹം മേശക്കരികിൽ ഇരുന്നു. കൂടെ സ്വർണ്ണ നാണയങ്ങൾ നിറഞ്ഞ ഒരു വലിയ സഞ്ചി ഉണ്ടായിരുന്നു.'},
+      {en:'He counted his gold coins one by one, then put his head down and fell asleep with a loud snore.',ml:'അദ്ദേഹം സ്വർണ്ണ നാണയങ്ങൾ ഓരോന്നായി എണ്ണി, പിന്നെ ഉറക്കെ കൂർക്കം വലിച്ച് ഉറങ്ങിക്കഴിഞ്ഞു.'},
+      {en:'Jack crept quietly out of the pot and grabbed the heavy bag of gold coins.',ml:'ജാക്ക് പതുക്കെ പാത്രത്തിൽ നിന്ന് ഇറങ്ങി, ഭാരമുള്ള സ്വർണ്ണ നാണയ സഞ്ചി പിടിച്ചു.'},
+      {en:'He ran to the beanstalk and climbed down as fast as he could.',ml:'അവൻ ബീൻ ചെടിയിലേക്ക് ഓടി, കഴിയുന്നത്ര വേഗത്തിൽ ഇറങ്ങി.'},
+      {en:'His mother was overjoyed when she saw the gold. Now they had plenty of money for food.',ml:'സ്വർണ്ണം കണ്ട് അമ്മക്ക് സന്തോഷം അടക്കാൻ കഴിഞ്ഞില്ല. ഇനി ഭക്ഷണത്തിന് ധാരാളം പണം ഉണ്ട്.'},
+      {en:'But soon the gold ran out and they were poor again.',ml:'പക്ഷേ ഉടൻ സ്വർണ്ണം തീർന്നു, അവർ വീണ്ടും ദരിദ്രരായി.'},
+      {en:'Jack climbed the beanstalk a second time.',ml:'ജാക്ക് ബീൻ ചെടിയിൽ രണ്ടാം തവണ കയറി.'},
+      {en:'This time, he discovered a beautiful golden hen sitting in the castle.',ml:'ഇത്തവണ, കൊട്ടാരത്തിൽ ഒരു മനോഹരമായ സ്വർണ്ണ കോഴി ഇരിക്കുന്നത് കണ്ടു.'},
+      {en:'This magical hen could lay a golden egg every single day!',ml:'ഈ മാന്ത്രിക കോഴിക്ക് എല്ലാ ദിവസവും ഒരു സ്വർണ്ണ മുട്ട ഇടാൻ കഴിയും!'},
+      {en:'Jack quickly grabbed the hen and climbed back down before the giant woke up.',ml:'ഭീമൻ ഉണരുന്നതിന് മുൻപ് ജാക്ക് കോഴിയെ പിടിച്ച് ഇറങ്ങി.'},
+      {en:'Now they always had enough money because the hen laid a golden egg every day.',ml:'ഇപ്പോൾ കോഴി എല്ലാ ദിവസവും സ്വർണ്ണ മുട്ട ഇടുന്നതിനാൽ, അവർക്ക് എപ്പോഴും ആവശ്യത്തിന് പണം ഉണ്ടായിരുന്നു.'},
+      {en:'But Jack was adventurous and curious, so he climbed the beanstalk one more time.',ml:'എന്നാൽ ജാക്ക് സാഹസ്യൻ ആയിരുന്നതിനാൽ, ഒരിക്കൽ കൂടി ബീൻ ചെടിയിൽ കയറി.'},
+      {en:'This time he found a magical golden harp that played the most beautiful music all by itself.',ml:'ഇക്കുറി, സ്വയം ഏറ്റവും മനോഹരമായ സംഗീതം മീട്ടുന്ന ഒരു മാന്ത്രിക സ്വർണ്ണ കിന്നരം കണ്ടു.'},
+      {en:'Jack grabbed the harp and began to run.',ml:'ജാക്ക് കിന്നരം കൈക്കലാക്കി ഓടാൻ തുടങ്ങി.'},
+      {en:'But the harp cried out in a loud voice, "Master! Master! Help!"',ml:'പക്ഷേ കിന്നരം ഉറക്കെ വിളിച്ചു, "യജമാനൻ! യജമാനൻ! സഹായം!"'},
+      {en:'The giant woke up immediately with a tremendous roar and began chasing Jack.',ml:'ഭീമൻ ഉടനടി ഭയങ്കര അലർച്ചയോടെ ഉണർന്ന്, ജാക്കിനെ പിന്തുടർന്നു.'},
+      {en:'Jack ran faster than he had ever run in his life.',ml:'ജാക്ക് ജീവനിൽ ഓടിയതിൽ ഏറ്റവും വേഗത്തിൽ ഓടി.'},
+      {en:'"Mother! Mother! Get the axe, quickly!" he shouted as he slid down the beanstalk.',ml:'"അമ്മ! അമ്മ! വേഗം കോടാലി കൊണ്ടുവരൂ!" ബീൻ ചെടിയിലൂടെ ഇറങ്ങുമ്പോൾ ഉറക്കെ വിളിച്ചു.'},
+      {en:'His mother ran out with the axe and handed it to Jack.',ml:'അമ്മ കോടാലി ആയി ഓടി വന്ന് ജാക്കിന് കൊടുത്തു.'},
+      {en:'Jack chopped the beanstalk with every ounce of his strength.',ml:'ജാക്ക് ശക്തി മുഴുവൻ ഉപയോഗിച്ച് ബീൻ ചെടി വെട്ടി.'},
+      {en:'The great beanstalk came crashing down and the giant fell with it and was never seen again.',ml:'ഭീകര ബീൻ ചെടി ഇടിഞ്ഞ് വീണു, ഭീമൻ അതിനൊപ്പം വീണ് ഒരിക്കലും കണ്ടില്ല.'},
+      {en:'Jack, his mother, the golden hen, and the magic harp all lived happily together from that day on.',ml:'ജാക്കും അമ്മയും, സ്വർണ്ണ കോഴിയും, മാന്ത്രിക കിന്നരവും ആ ദിവസം മുതൽ സന്തോഷത്തോടെ ജീവിച്ചു.'},
+    ]
+  },
+  duckling:{
+    title:'The Ugly Duckling',titleMl:'അഭംഗിയുള്ള ഹംസക്കുഞ്ഞ്',
+    emoji:'🦢',scene:'🥚 🐥 😢 🦢',color:'#2980B9',
+    moral:'Never judge yourself by how others see you — you may be more beautiful than you know.',moralMl:'മറ്റുള്ളവർ നിങ്ങളെ എങ്ങനെ കാണുന്നു എന്നതല്ല — നിങ്ങൾ ഓർക്കുന്നതിനേക്കാൾ മനോഹരമായിരിക്കും.',
+    sentences:[
+      {en:'It was a warm and beautiful summer day beside a quiet pond in the countryside.',ml:'ഗ്രാമത്തിലെ ഒരു ശാന്തമായ കുളത്തിനരികിൽ ഒരു ഊഷ്മളവും മനോഹരവുമായ വേനൽ ദിവസം ആയിരുന്നു.'},
+      {en:'A mother duck was sitting very patiently on her nest of eggs, waiting for them to hatch.',ml:'ഒരു അമ്മ താറാവ് ക്ഷമയോടെ തന്റെ മുട്ട കൂടിൽ ഇരുന്ന്, മുട്ടകൾ വിരിയാൻ കാത്തിരിക്കുകയായിരുന്നു.'},
+      {en:'One by one, the eggs began to crack and out came small, fluffy, bright yellow ducklings.',ml:'ഒന്നൊന്നായി, മുട്ടകൾ പൊട്ടാൻ തുടങ്ങി, ചെറിയ, പഞ്ഞി പോലുള്ള, തിളങ്ങുന്ന മഞ്ഞ താറാക്കുഞ്ഞുങ്ങൾ പുറത്ത് വന്നു.'},
+      {en:'They were all perfectly beautiful little ducklings.',ml:'അവർ എല്ലാം ഭംഗിയുള്ള ചെറിയ താറാക്കുഞ്ഞുങ്ങൾ ആയിരുന്നു.'},
+      {en:'But there was one egg that was much larger than all the others.',ml:'പക്ഷേ ഒരു മുട്ട മറ്റ് എല്ലാ മുട്ടകളേക്കാളും വളരെ വലുതായിരുന്നു.'},
+      {en:'Finally, after a long wait, that big egg cracked open too.',ml:'ഒടുവിൽ, ഒരു നീണ്ട കാത്തിരിപ്പിന് ശേഷം, ആ വലിയ മുട്ടയും പൊട്ടി.'},
+      {en:'Out came a very large, awkward, grey-coloured bird.',ml:'ഒരു വളരെ വലിയ, ഒടുക്കമില്ലാത്ത, ചാര നിറത്തിലുള്ള പക്ഷി പുറത്ത് വന്നു.'},
+      {en:'He looked nothing like the other little ducklings.',ml:'ഇതര ചെറിയ ഞ്ഞെക്കണ്ടൻ കുഞ്ഞുങ്ങളെ പോലെ ഒട്ടും കാണപ്പെട്ടില്ല.'},
+      {en:'He was big and clumsy and his feathers were grey and dull.',ml:'അവൻ വലിയ, ഒടുക്കമില്ലാതെ, ചാര, മങ്ങിയ തൂവലുകൾ ഉണ്ടായിരുന്നു.'},
+      {en:'"What a strange looking creature!" said the other ducks on the pond.',ml:'"എന്തൊരു വിചിത്രരൂപ ജീവി!" കുളത്തിലെ മറ്റ് താറാവുകൾ പറഞ്ഞു.'},
+      {en:'The other ducklings were not kind at all. "You are so ugly!" they said and they laughed at him.',ml:'മറ്റ് താറാക്കുഞ്ഞുങ്ങൾ ഒട്ടും ദയ കാണിച്ചില്ല. "നിനക്ക് ഒട്ടും ഭംഗിയില്ല!" അവർ പറഞ്ഞ് ചിരിച്ചു.'},
+      {en:'Even the chickens and geese in the farmyard mocked him.',ml:'ഫാർം മുറ്റത്തെ കോഴികളും ഹംസങ്ങളും പോലും അവനെ പരിഹസിച്ചു.'},
+      {en:'The poor duckling felt terribly sad and lonely every single day.',ml:'ഓരോ ദിവസവും ആ ദുഃഖിതനായ താറാക്കുഞ്ഞ് ഭയങ്കര സങ്കടവും ഏകാന്തതയും അനുഭവിച്ചു.'},
+      {en:'"Nobody likes me. Nobody wants me here," he thought sadly.',ml:'"ആരും എന്നെ ഇഷ്ടമല്ല. ആരും എന്നെ ഇവിടെ വേണ്ട," ദുഃഖത്തോടെ ചിന്തിച്ചു.'},
+      {en:'One cold autumn morning, he could bear it no longer and he ran away from the farmyard.',ml:'ഒരു തണുത്ത ശരത്കാല പ്രഭാതത്തിൽ, അതിൽ കൂടുതൽ സഹിക്കാൻ കഴിഞ്ഞില്ല, ഫാർം മുറ്റത്ത് നിന്ന് ഓടി.'},
+      {en:'He walked and walked until he reached a large and beautiful lake.',ml:'അവൻ നടന്നു നടന്ന്, ഒരു വലിയ, മനോഹരമായ തടാകത്തിൽ എത്തി.'},
+      {en:'Some wild ducks lived at the lake.',ml:'ആ തടാകത്തിൽ ചില കാട്ടു താറാവുകൾ ജീവിച്ചിരുന്നു.'},
+      {en:'"You are very ugly," they said honestly. "But you are welcome to stay here if you like."',ml:'"നിനക്ക് ഭംഗിയില്ല," അവർ തുറന്ന് പറഞ്ഞു. "പക്ഷേ ഇഷ്ടമാണെങ്കിൽ ഇവിടെ നിൽക്കാം."'},
+      {en:'The poor duckling stayed, but he was still very lonely.',ml:'താറാക്കുഞ്ഞ് നിന്നു, പക്ഷേ ഇപ്പോഴും വളരെ ഏകാന്തത അനുഭവിച്ചു.'},
+      {en:'Then autumn ended and winter came with bitter cold winds and heavy snow.',ml:'ശരത്കാലം കഴിഞ്ഞ്, കൊടും തണുത്ത കാറ്റും ഭാരമേറിയ മഞ്ഞും ആയി ശൈത്യകാലം വന്നു.'},
+      {en:'The lake froze over and there was almost no food to be found anywhere.',ml:'തടാകം മഞ്ഞ് കട്ടി പിടിച്ചു, എങ്ങും ഭക്ഷണം ഒട്ടും ഇല്ലായിരുന്നു.'},
+      {en:'The ugly duckling was bitterly cold and desperately hungry.',ml:'ആ ദുർഭഗ താറാക്കുഞ്ഞ് കൊടും തണുപ്പിൽ വിറക്കുകയും, ഭയങ്കര വിശപ്പ് അനുഭവിക്കുകയും ചെയ്തു.'},
+      {en:'A kind old farmer found the little bird shivering in the snow.',ml:'ദയാലുവായ ഒരു വൃദ്ധ കർഷകൻ മഞ്ഞിൽ വിറക്കുന്ന ചെറിയ പക്ഷിയെ കണ്ടു.'},
+      {en:'He gently picked him up and carried him home to his warm cottage.',ml:'അദ്ദേഹം സൌമ്യമായി അവനെ എടുത്ത്, ഊഷ്മളമായ കുടിലിലേക്ക് കൊണ്ടുപോയി.'},
+      {en:'The farmer\'s wife fed him and let him rest by the warm fire.',ml:'കർഷകന്റെ ഭാര്യ ഭക്ഷണം നൽകി, ചൂടുള്ള തീക്കരികിൽ വിശ്രമിക്കാൻ അനുവദിച്ചു.'},
+      {en:'The farmer\'s children wanted to play with him, but the duckling was still very afraid of people.',ml:'കർഷകന്റെ കുട്ടികൾ അവനോടൊപ്പം കളിക്കണം, പക്ഷേ താറാക്കുഞ്ഞ് ഇപ്പോഴും ആളുകളെ ഭയപ്പെടുന്നുണ്ടായിരുന്നു.'},
+      {en:'He knocked over the milk pail by accident and everyone shouted. He was so scared that he ran away again.',ml:'അബദ്ധത്തിൽ പാൽ പാത്രം കമിഴ്ത്തി, എല്ലാവരും ഉറക്കെ വിളിച്ചു. ഭയന്ന് ഓടിപ്പോയി.'},
+      {en:'The duckling spent the rest of the terrible winter all alone in the cold.',ml:'താറാക്കുഞ്ഞ് ഭയങ്കര ശൈത്യകാലത്തിന്റെ ബാക്കി ഭാഗം തണുപ്പിൽ ഒറ്റയ്ക്ക് കഴിച്ചു.'},
+      {en:'It was the hardest and loneliest time of his entire life.',ml:'അത് ജീവിതത്തിലെ ഏറ്റവും കഠിനവും ഏകാന്തവുമായ സമയം ആയിരുന്നു.'},
+      {en:'But slowly, spring arrived. The snow melted, flowers began to bloom, and the sun shone warm and bright.',ml:'എന്നാൽ പതുക്കെ, വസന്തം വന്നു. മഞ്ഞ് ഉരുകി, പൂക്കൾ വിടർന്നു, സൂര്യൻ ഊഷ്മളമായും തിളങ്ങുന്നതോടും ഉദിച്ചു.'},
+      {en:'The ugly duckling spread his wings and flew for the first time.',ml:'ആ ഭംഗിയില്ലാത്ത താറാക്കുഞ്ഞ് ചിറക് വിരിച്ച് ആദ്യമായി പറന്നു.'},
+      {en:'He glided down to a beautiful sparkling lake.',ml:'ഒരു മനോഹരമായ തിളങ്ങുന്ന തടാകത്തിലേക്ക് ഊർന്നു.'},
+      {en:'He looked down at his own reflection in the still water.',ml:'ശാന്തമായ വെള്ളത്തിൽ തന്റെ തന്നെ പ്രതിബിംബം നോക്കി.'},
+      {en:'He could not believe what he saw.',ml:'കണ്ടത് വിശ്വസിക്കാൻ കഴിഞ്ഞില്ല.'},
+      {en:'He was no longer a grey, clumsy, ugly duckling.',ml:'അദ്ദേഹം ഇനി ആ ചാര, ഭംഗിയില്ലാത്ത, ഒടുക്കമില്ലാത്ത താറാക്കുഞ്ഞ് ആയിരുന്നില്ല.'},
+      {en:'He had grown into a magnificent, graceful, snow-white swan!',ml:'അദ്ദേഹം ഒരു ഗംഭീരനായ, ഗ്രേസ്ഫുൾ ആയ, മഞ്ഞ്-വെള്ള ഹംസം ആയി!'},
+      {en:'Three beautiful swans swam gracefully over to him.',ml:'മൂന്ന് മനോഹരമായ ഹംസങ്ങൾ ഗ്രേസ്ഫുൾ ആയി അദ്ദേഹത്തിനടുത്ത് നീന്തി വന്നു.'},
+      {en:'"Come and swim with us," they said with a warm welcome.',ml:'"ഞങ്ങളോടൊപ്പം നീന്തൂ," അവർ ഊഷ്മളമായ സ്വാഗതത്തോടെ പറഞ്ഞു.'},
+      {en:'Children playing near the lake pointed at him and shouted with delight.',ml:'തടാകത്തിനടുത്ത് കളിക്കുന്ന കുട്ടികൾ അദ്ദേഹത്തെ ചൂണ്ടി, ആനന്ദത്തോടെ വിളിച്ചു.'},
+      {en:'"Look! A new swan! He is the most beautiful swan of all!" they cried.',ml:'"നോക്കൂ! ഒരു പുതിയ ഹംസം! അദ്ദേഹം ഏറ്റവും മനോഹരമായ ഹംസം!" അവർ ആർത്തു.'},
+      {en:'Tears filled the swan\'s eyes, but they were tears of pure joy.',ml:'ഹംസത്തിന്റെ കണ്ണ് കണ്ണീർ നിറഞ്ഞു, പക്ഷേ അത് തനി സന്തോഷത്തിന്റെ കണ്ണീർ ആയിരുന്നു.'},
+      {en:'He had suffered so much loneliness and sadness.',ml:'ഒരുപാട് ഏകാന്തതയും ദുഃഖവും സഹിച്ചിരുന്നു.'},
+      {en:'But now, at last, he was exactly where he belonged. He was home.',ml:'ഇപ്പോൾ, ഒടുവിൽ, അദ്ദേഹം ഉള്ളിടത്ത് ആണ്. ഇതാണ് വീട്.'},
+    ]
+  },
+  hare:{
+    title:'The Hare and the Tortoise',titleMl:'മുയലും ആമയും',
+    emoji:'🐢',scene:'🐇 🌳 🐢 🏆',color:'#27AE60',
+    moral:'Slow and steady wins the race.',moralMl:'സാവധാനവും ക്രമനിഷ്ഠയും ഉള്ളവൻ ജയിക്കും.',
+    sentences:[
+      {en:'Once upon a time, there was a hare and a tortoise.',ml:'ഒരിക്കൽ ഒരു മുയലും ഒരു ആമയും ഉണ്ടായിരുന്നു.'},
+      {en:'The hare was very fast and very proud.',ml:'മുയൽ വളരെ വേഗമുള്ളതും അഹങ്കാരിയും ആയിരുന്നു.'},
+      {en:'He always made fun of the slow tortoise.',ml:'അവൻ എപ്പോഴും സാവധാനം നടക്കുന്ന ആമയെ പരിഹസിക്കുമായിരുന്നു.'},
+      {en:'One day, the tortoise challenged the hare to a race.',ml:'ഒരു ദിവസം ആമ മുയലിനെ ഒരു ഓട്ടപ്പന്തയത്തിന് വെല്ലുവിളിച്ചു.'},
+      {en:'All the animals came to watch.',ml:'എല്ലാ മൃഗങ്ങളും കാണാൻ വന്നു.'},
+      {en:'The race began and the hare ran very fast.',ml:'ഓട്ടം ആരംഭിച്ചു, മുയൽ വളരെ വേഗത്തിൽ ഓടി.'},
+      {en:'The tortoise walked slowly but steadily.',ml:'ആമ പതുക്കെ എന്നാൽ സ്ഥിരമായി നടന്നു.'},
+      {en:'The hare was so far ahead that he stopped to rest under a tree.',ml:'മുയൽ വളരെ മുന്നിലായതിനാൽ അവൻ ഒരു മരത്തിന്റെ ചുവട്ടിൽ വിശ്രമിക്കാൻ നിന്നു.'},
+      {en:'He fell asleep.',ml:'അവൻ ഉറങ്ങിപ്പോയി.'},
+      {en:'The tortoise kept walking without stopping.',ml:'ആമ നിർത്താതെ നടന്നുകൊണ്ടിരുന്നു.'},
+      {en:'The tortoise crossed the finish line first!',ml:'ആമ ആദ്യം ഗോൾ ലൈൻ കടന്നു!'},
+      {en:'The hare woke up and ran, but it was too late.',ml:'മുയൽ ഉണർന്ന് ഓടി, പക്ഷേ വൈകിപ്പോയി.'},
+      {en:'The tortoise had won the race.',ml:'ആമ ഓട്ടത്തിൽ ജയിച്ചിരുന്നു.'},
+    ]
+  },
+  crow:{
+    title:'The Thirsty Crow',titleMl:'ദാഹിച്ച കാക്ക',
+    emoji:'🐦',scene:'☀️ 🐦 🪨 💧',color:'#2980B9',
+    moral:'Where there is a will, there is a way.',moralMl:'ഇഛാശക്തി ഉള്ളിടത്ത് വഴിയുണ്ടാകും.',
+    sentences:[
+      {en:'One hot summer day, a crow was very thirsty.',ml:'ഒരു ചൂടുള്ള വേനൽ ദിവസം, ഒരു കാക്കക്ക് വളരെ ദാഹം തോന്നി.'},
+      {en:'He flew everywhere looking for water.',ml:'അവൻ വെള്ളം തേടി എല്ലായിടത്തും പറന്നു.'},
+      {en:'Finally, he found a pot with a little water in it.',ml:'ഒടുവിൽ, അവൻ കുറച്ച് വെള്ളം ഉള്ള ഒരു കുടം കണ്ടെത്തി.'},
+      {en:'But the water was at the very bottom of the pot.',ml:'പക്ഷേ വെള്ളം കുടത്തിന്റെ ഏറ്റവും അടിയിൽ ആയിരുന്നു.'},
+      {en:'His beak could not reach the water.',ml:'അവന്റെ കൊക്ക് വെള്ളത്തിൽ എത്തിയില്ല.'},
+      {en:'He tried again and again but could not drink.',ml:'അവൻ ശ്രമിച്ചു ശ്രമിച്ചു, പക്ഷേ കുടിക്കാൻ കഴിഞ്ഞില്ല.'},
+      {en:'Then he had a clever idea.',ml:'അപ്പോൾ അവന് ഒരു ബുദ്ധി തോന്നി.'},
+      {en:'He picked up small stones one by one.',ml:'അവൻ ഒന്നൊന്നായി ചെറിയ കല്ലുകൾ എടുത്തു.'},
+      {en:'He dropped the stones into the pot.',ml:'അവൻ കല്ലുകൾ കുടത്തിൽ ഇട്ടു.'},
+      {en:'Slowly, the water rose up to the top.',ml:'പതുക്കെ, വെള്ളം മുകളിലേക്ക് ഉയർന്നു.'},
+      {en:'The crow drank the cool water happily.',ml:'കാക്ക സന്തോഷത്തോടെ തണുത്ത വെള്ളം കുടിച്ചു.'},
+    ]
+  },
+  lion:{
+    title:'The Lion and the Mouse',titleMl:'സിംഹവും എലിയും',
+    emoji:'🦁',scene:'🦁 😴 🐭 🕸️',color:'#E67E22',
+    moral:'Even a small friend can be a great help.',moralMl:'ഒരു ചെറിയ സുഹൃത്തും വലിയ സഹായം ആകാം.',
+    sentences:[
+      {en:'One day, a lion was sleeping peacefully in the forest.',ml:'ഒരു ദിവസം, ഒരു സിംഹം കാട്ടിൽ സമാധാനമായി ഉറങ്ങുകയായിരുന്നു.'},
+      {en:'A little mouse ran over his face by mistake.',ml:'ഒരു ചെറിയ എലി തെറ്റിൽ അവന്റെ മുഖത്തിന് മുകളിലൂടെ ഓടി.'},
+      {en:'The lion woke up and caught the mouse in his paw.',ml:'സിംഹം ഉണർന്ന് തന്റെ കാൽമുട്ടിൽ എലിയെ പിടിച്ചു.'},
+      {en:'"Please let me go!" cried the little mouse.',ml:'"ദയവായി എന്നെ വിടൂ!" ചെറിയ എലി കരഞ്ഞു.'},
+      {en:'"One day I will surely help you," promised the mouse.',ml:'"ഒരു ദിവസം ഞാൻ തീർച്ചയായും നിങ്ങളെ സഹായിക്കും," എലി വാക്ക് കൊടുത്തു.'},
+      {en:'The lion laughed, but he let the mouse go.',ml:'സിംഹം ചിരിച്ചു, പക്ഷേ എലിയെ വിട്ടയച്ചു.'},
+      {en:'Some days later, the lion fell into a hunter\'s net.',ml:'കുറച്ച് ദിവസം കഴിഞ്ഞ്, സിംഹം ഒരു വേട്ടക്കാരന്റെ വലയിൽ കുടുങ്ങി.'},
+      {en:'He roared loudly for help.',ml:'അവൻ സഹായത്തിനായി ഉച്ചത്തിൽ അലറി.'},
+      {en:'The little mouse heard the lion and ran to him quickly.',ml:'ചെറിയ എലി സിംഹത്തിന്റെ ശബ്ദം കേട്ട് വേഗത്തിൽ അടുത്ത് ഓടി.'},
+      {en:'He bit through the net with his sharp little teeth.',ml:'അവൻ തന്റെ കൂർത്ത ചെറിയ പല്ലുകൾ കൊണ്ട് വല കടിച്ചു മുറിച്ചു.'},
+      {en:'The lion was free! He thanked the little mouse.',ml:'സിംഹം സ്വതന്ത്രനായി! അവൻ ചെറിയ എലിക്ക് നന്ദി പറഞ്ഞു.'},
+    ]
+  },
+  ant:{
+    title:'The Ant and the Grasshopper',titleMl:'ഉറുമ്പും വെട്ടുക്കിളിയും',
+    emoji:'🐜',scene:'☀️ 🐜 🦗 ❄️',color:'#E74C3C',
+    moral:'Work hard today so you can rest tomorrow.',moralMl:'ഇന്ന് കഠിനമായി പണിയെടുക്കൂ, നാളെ വിശ്രമിക്കാം.',
+    sentences:[
+      {en:'It was a warm and sunny summer day.',ml:'ഒരു ഊഷ്മളവും സൂര്യപ്രകാശം നിറഞ്ഞതുമായ വേനൽ ദിവസം ആയിരുന്നു.'},
+      {en:'A little ant was working very hard.',ml:'ഒരു ചെറിയ ഉറുമ്പ് വളരെ കഠിനമായി പണിയെടുക്കുകയായിരുന്നു.'},
+      {en:'She was collecting food and storing it for the winter.',ml:'അവൾ ശൈത്യകാലത്തേക്ക് ഭക്ഷണം ശേഖരിച്ച് സൂക്ഷിക്കുകയായിരുന്നു.'},
+      {en:'A grasshopper sat nearby, singing and playing all day.',ml:'ഒരു വെട്ടുക്കിളി അടുത്ത് ഇരുന്ന്, ദിവസം മുഴുവൻ പാടുകയും കളിക്കുകയും ചെയ്യുകയായിരുന്നു.'},
+      {en:'"Why do you work so hard in this lovely weather?" asked the grasshopper.',ml:'"ഈ മനോഹരമായ കാലാവസ്ഥയിൽ എന്തിന് ഇത്ര കഠിനമായി പണിയെടുക്കുന്നു?" വെട്ടുക്കിളി ചോദിച്ചു.'},
+      {en:'"I am saving food for the winter," said the ant.',ml:'"ഞാൻ ശൈത്യകാലത്തേക്ക് ഭക്ഷണം സൂക്ഷിക്കുകയാണ്," ഉറുമ്പ് പറഞ്ഞു.'},
+      {en:'The grasshopper laughed and went back to singing.',ml:'വെട്ടുക്കിളി ചിരിച്ചു, പാടാൻ തിരിച്ചുപോയി.'},
+      {en:'Soon the cold winter came.',ml:'ഉടൻ തണുത്ത ശൈത്യകാലം വന്നു.'},
+      {en:'There was no food anywhere to be found.',ml:'എങ്ങും ഭക്ഷണം ഇല്ലായിരുന്നു.'},
+      {en:'The grasshopper was cold, hungry, and very sad.',ml:'വെട്ടുക്കിളി തണുത്തു, വിശന്നു, വളരെ ദുഃഖിതനായി.'},
+      {en:'He went to the ant and asked for food.',ml:'അവൻ ഉറുമ്പിന്റെ അടുത്ത് ചെന്ന് ഭക്ഷണം ചോദിച്ചു.'},
+      {en:'The ant had plenty of food stored safely inside.',ml:'ഉറുമ്പിന്റെ അടുത്ത് ഉള്ളിൽ ധാരാളം ഭക്ഷണം സൂക്ഷിച്ചിരുന്നു.'},
+    ]
+  },
+  wolf:{
+    title:'The Boy Who Cried Wolf',titleMl:'ചെന്നായ്! ചെന്നായ്!',
+    emoji:'🐺',scene:'🐑 👦 🐺 😱',color:'#8E44AD',
+    moral:'Nobody believes a liar, even when he tells the truth.',moralMl:'കള്ളൻ സത്യം പറഞ്ഞാലും ആരും വിശ്വസിക്കില്ല.',
+    sentences:[
+      {en:'Once there was a shepherd boy who looked after sheep on a hill.',ml:'ഒരിക്കൽ ഒരു ഇടയ ബാലൻ ഒരു കുന്നിൻ മുകളിൽ ആടുകളെ നോക്കുകയായിരുന്നു.'},
+      {en:'He was bored and wanted to have some fun.',ml:'അവൻ മടുപ്പ് തോന്നി, കുറച്ച് രസം ആഗ്രഹിച്ചു.'},
+      {en:'He ran to the village shouting, "Wolf! Wolf! A wolf is coming!"',ml:'അവൻ "ചെന്നായ്! ചെന്നായ്! ഒരു ചെന്നായ് വരുന്നു!" എന്ന് വിളിച്ചുകൊണ്ട് ഗ്രാമത്തിലേക്ക് ഓടി.'},
+      {en:'All the villagers ran to help him.',ml:'എല്ലാ ഗ്രാമവാസികളും അവനെ സഹായിക്കാൻ ഓടി.'},
+      {en:'But there was no wolf. The boy laughed at them.',ml:'പക്ഷേ ചെന്നായ് ഇല്ലായിരുന്നു. ആൺകുട്ടി അവരെ നോക്കി ചിരിച്ചു.'},
+      {en:'The next day, he did the same thing again.',ml:'അടുത്ത ദിവസം, അവൻ ഇതേ കളി വീണ്ടും ചെയ്തു.'},
+      {en:'Again the villagers came running. Again there was no wolf.',ml:'വീണ്ടും ഗ്രാമവാസികൾ ഓടിവന്നു. വീണ്ടും ചെന്നായ് ഉണ്ടായിരുന്നില്ല.'},
+      {en:'One day, a real wolf came to attack the sheep.',ml:'ഒരു ദിവസം, ആടുകളെ ആക്രമിക്കാൻ ഒരു യഥാർഥ ചെന്നായ് വന്നു.'},
+      {en:'The boy screamed, "Wolf! Wolf! Please help me!"',ml:'ആൺകുട്ടി "ചെന്നായ്! ചെന്നായ്! ദയവായി എന്നെ സഹായിക്കൂ!" എന്ന് നിലവിളിച്ചു.'},
+      {en:'But this time, nobody came to help.',ml:'പക്ഷേ ഇത്തവണ, ആരും സഹായിക്കാൻ വന്നില്ല.'},
+      {en:'They did not believe him anymore.',ml:'അവർ ഇനി അവനെ വിശ്വസിച്ചില്ല.'},
+      {en:'The wolf ate all the sheep and ran away.',ml:'ചെന്നായ് എല്ലാ ആടുകളെയും തിന്ന് ഓടിപ്പോയി.'},
+    ]
+  },
+  grapes:{
+    title:'The Fox and the Grapes',titleMl:'കുറുക്കനും മുന്തിരിയും',
+    emoji:'🦊',scene:'🦊 🍇 🌿 😤',color:'#9B59B6',
+    moral:'Do not make excuses for what you cannot have.',moralMl:'കിട്ടാത്തതിന് ഒഴിവുകഴിവ് പറയരുത്.',
+    sentences:[
+      {en:'One day a fox was walking through the forest.',ml:'ഒരു ദിവസം ഒരു കുറുക്കൻ കാട്ടിലൂടെ നടക്കുകയായിരുന്നു.'},
+      {en:'He saw a big bunch of grapes hanging on a vine.',ml:'അവൻ ഒരു വള്ളിയിൽ തൂങ്ങിക്കിടക്കുന്ന ഒരു വലിയ കൂട്ടം മുന്തിരി കണ്ടു.'},
+      {en:'The grapes looked ripe, juicy, and very sweet.',ml:'മുന്തിരി പഴുത്തതും നീരുള്ളതും വളരെ മധുരമുള്ളതുമായി കാണപ്പെട്ടു.'},
+      {en:'"Oh, those grapes look delicious! I must have them," said the fox.',ml:'"ആ മുന്തിരി എത്ര രുചിയുള്ളതായി കാണുന്നു! എനിക്ക് അത് വേണം," കുറുക്കൻ പറഞ്ഞു.'},
+      {en:'He jumped up as high as he could to reach the grapes.',ml:'അവൻ കഴിയുന്നത്ര ഉയരത്തിൽ ചാടി മുന്തിരിയിൽ എത്താൻ ശ്രമിച്ചു.'},
+      {en:'But the grapes were too high up. He could not reach them.',ml:'പക്ഷേ മുന്തിരി വളരെ ഉയരത്തിൽ ആയിരുന്നു. അവൻ അവയിൽ എത്തിയില്ല.'},
+      {en:'He tried again and again, but he always fell short.',ml:'അവൻ വീണ്ടും വീണ്ടും ശ്രമിച്ചു, പക്ഷേ എപ്പോഴും ദൂരം കുറഞ്ഞു.'},
+      {en:'Finally, he gave up and began to walk away.',ml:'ഒടുവിൽ, അവൻ ഉപേക്ഷിച്ചു, നടന്നു പോകാൻ തുടങ്ങി.'},
+      {en:'He said loudly, "Those grapes are sour anyway. I do not want them!"',ml:'അവൻ ഉറക്കെ പറഞ്ഞു, "ആ മുന്തിരി ഏതായാലും പുളിച്ചതാണ്. എനിക്ക് അത് വേണ്ട!"'},
+      {en:'But deep in his heart, he knew the grapes were sweet.',ml:'പക്ഷേ ഹൃദയത്തിന്റെ ആഴത്തിൽ, അവൻ അറിഞ്ഞിരുന്നു — മുന്തിരി മധുരമാണെന്ന്.'},
+    ]
+  },
+};
+
+function renderStoryGrid(){
+  const g=document.getElementById('storyGrid'); g.innerHTML='';
+  Object.keys(STORIES).forEach(k=>{
+    const s=STORIES[k];
+    const b=document.createElement('button'); b.className='story-card';
+    b.innerHTML=`
+      <div class="story-card-img" style="background:linear-gradient(135deg,${s.color}22,${s.color}44)">${s.scene}</div>
+      <div class="story-card-body">
+        <div class="story-card-title">${s.title}</div>
+        <div class="story-card-ml">${s.titleMl}</div>
+        <div class="story-card-cnt" style="color:${s.color}">${s.sentences.length} sentences</div>
+      </div>`;
+    b.onclick=()=>openStory(k); g.appendChild(b);
+  });
+}
+
+function openStory(k){
+  const s=STORIES[k];
+  document.getElementById('storyHeader').style.background=`linear-gradient(135deg,${s.color},${s.color}cc)`;
+  document.getElementById('storyTitle').textContent=s.title;
+  document.getElementById('storyTitleMl').textContent=s.titleMl;
+  document.getElementById('storyScene').textContent=s.scene;
+  document.getElementById('storyReadAllBtn').style.background=`rgba(255,255,255,.2)`;
+
+  const cont=document.getElementById('storySentences'); cont.innerHTML='';
+  s.sentences.forEach((sent,i)=>{
+    const d=document.createElement('div'); d.className='story-sent';
+    const safeEn=sent.en.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    d.innerHTML=`
+      <div class="story-sent-num">Sentence ${i+1}</div>
+      <div class="story-sent-en">${esc(sent.en)}</div>
+      <div class="story-sent-ml">${esc(sent.ml)}</div>
+      <button class="story-sent-sp" onclick="tts('${safeEn}','en-US',0.82)">🔊 കേൾക്കൂ</button>`;
+    cont.appendChild(d);
+  });
+  // moral card
+  if(s.moral){
+    const m=document.createElement('div');
+    m.style.cssText='background:linear-gradient(135deg,'+s.color+'22,'+s.color+'44);border-radius:18px;padding:20px 18px;border-left:5px solid '+s.color+';margin-top:4px;';
+    m.innerHTML=`<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:${s.color};margin-bottom:8px;">📖 Moral of the Story</div><div style="font-size:18px;font-weight:700;color:#2C3E50;margin-bottom:8px;">"${esc(s.moral)}"</div><div style="font-size:15px;color:#7F8C8D;line-height:1.55;">${esc(s.moralMl)}</div>`;
+    cont.appendChild(m);
+  }
+
+  // store current story key for read-aloud
+  document.getElementById('storyScreen').dataset.key=k;
+  go('storyScreen');
+  window.scrollTo(0,0);
+}
+
+function readStoryAloud(){
+  const k=document.getElementById('storyScreen').dataset.key;
+  const s=STORIES[k];
+  window.speechSynthesis.cancel();
+  let i=0;
+  function speakNext(){
+    if(i>=s.sentences.length)return;
+    const u=new SpeechSynthesisUtterance(s.sentences[i].en);
+    u.lang='en-US'; u.rate=0.82; u.pitch=1.05;
+    const vv=window.speechSynthesis.getVoices();
+    const v=vv.find(v=>v.lang==='en-US'&&/female/i.test(v.name))||vv.find(v=>v.lang==='en-US');
+    if(v)u.voice=v;
+    u.onend=()=>{i++;setTimeout(speakNext,400);};
+    window.speechSynthesis.speak(u);
+  }
+  speakNext();
+}
+
+function hasSR(){return 'webkitSpeechRecognition' in window||'SpeechRecognition' in window;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');}
+let toastT;
+function toast(msg,ms=4000){clearTimeout(toastT);let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);}t.textContent=msg;toastT=setTimeout(()=>t.remove(),ms);}
+</script>
+</body>
+</html>
